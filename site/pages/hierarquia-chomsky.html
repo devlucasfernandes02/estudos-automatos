@@ -28,6 +28,7 @@
         <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
         <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
         <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+        <li><a href="caderno.html">7. Modelo p/ Caderno (Copiar)</a></li>
       </ul>
 
       <div class="sidebar-heading">Nesta Página</div>
@@ -37,6 +38,7 @@
         <li><a href="#comparativo">3. Quadro Comparativo Geral</a></li>
         <li><a href="#como-provar">4. Como Classificar na Prova</a></li>
         <li><a href="#fechamentos">5. Fechamentos e Cap. 5</a></li>
+        <li><a href="#exercicios-chomsky">6. Exercícios Abertos (Passo a Passo)</a></li>
       </ul>
     </aside>
 
@@ -180,6 +182,71 @@
         Problemas dependentes de contexto (declaração antes do uso, tipos) vão para a análise semântica.
         Para linguagens não-lineares (2D/3D, sistemas concorrentes), o livro introduz <strong>Gramáticas de Grafos</strong> (exemplo do jogo <em>PacMan</em>).
       </p>
+
+      <h2 id="exercicios-chomsky">6. Exercícios Abertos — Hierarquia de Chomsky (Passo a Passo)</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício C1 — Classificação e Construção de Gramática Tipo 3 (GLD e GLE)</div>
+        <p>Dada a linguagem <code>L = {w &isin; {a, b}* | w começa com "ab" e termina com "ba"}</code>: (a) Classifique na Hierarquia de Chomsky; (b) Construa a 4-upla formal de uma GLD e de uma GLE para <code>L</code>; (c) Derive <code>abba</code> na GLD.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Escreva sua classificação, GLD, GLE e derivação..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <ol>
+            <li><strong>Classificação:</strong> <strong>Tipo 3 (Regular)</strong>, pois verifica apenas prefixo e sufixo de tamanho fixo (memória finita).</li>
+            <li><strong>GLD (Linear à Direita):</strong> <code>G<sub>D</sub> = ({S, A, B}, {a, b}, P<sub>D</sub>, S)</code>, com <code>P<sub>D</sub> = { S &rarr; abA, &nbsp; A &rarr; aA | bA | ba }</code>.</li>
+            <li><strong>GLE (Linear à Esquerda):</strong> <code>G<sub>E</sub> = ({S, A, B}, {a, b}, P<sub>E</sub>, S)</code>, com <code>P<sub>E</sub> = { S &rarr; Aba, &nbsp; A &rarr; Aa | Ab | ab }</code>.</li>
+            <li><strong>Derivação de <code>abba</code> em G<sub>D</sub>:</strong> <code>S &rArr; abA &rArr; abba</code> (ou para <code>ababa</code>: <code>S &rArr; abA &rArr; abaA &rArr; ababa</code>).</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício C2 — Prova por Lema do Bombeamento (Não-Regularidade) + GLC (Tipo 2)</div>
+        <p>Considere <code>L = {aⁿb²ⁿ | n &ge; 1}</code>. (a) Prove que <code>L</code> não é Tipo 3 usando o Lema do Bombeamento; (b) Construa uma GLC <code>G = (V, T, P, S)</code> para <code>L</code>; (c) Derive <code>aabbbb</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Escreva a prova por absurdo, a GLC e a derivação..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <ol>
+            <li><strong>Prova de Não-Regularidade (Lema 2.20):</strong> Suponha por absurdo que <code>L</code> é Regular com constante <code>n</code>. Tome <code>w = aⁿb²ⁿ &isin; L</code> (<code>|w| = 3n &ge; n</code>). Pelo Lema, <code>w = uvz</code> com <code>|uv| &le; n</code> e <code>|v| &ge; 1</code>. Como <code>|uv| &le; n</code>, <code>v</code> contém apenas símbolos <code>a</code> (<code>v = a<sup>k</sup></code>, <code>k &ge; 1</code>). Bombeando para <code>i = 2</code>, <code>uv²z = a<sup>n+k</sup>b<sup>2n</sup></code>, que não está em <code>L</code> pois <code>2(n+k) &ne; 2n</code>. Absurdo! Logo, <code>L</code> não é Tipo 3.</li>
+            <li><strong>GLC (Tipo 2):</strong> <code>G = ({S}, {a, b}, P, S)</code>, com <code>P = { S &rarr; aSbb | abb }</code>.</li>
+            <li><strong>Derivação de <code>aabbbb</code>:</strong> <code>S &rArr; aSbb &rArr; a(abb)bb = aabbbb</code>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício C3 — Gramática Sensível ao Contexto (Tipo 1) para L = {ww | w &isin; {a, b}*}</div>
+        <p>Justifique por que <code>L = {ww | w &isin; {a, b}*}</code> pertence ao <strong>Tipo 1</strong> (e não ao Tipo 2) e descreva a construção da GSC (ou do Exemplo 5 do Livro, p. 146) garantindo <code>|&alpha;| &le; |&beta;|</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Justifique Tipo 1 e escreva a ideia/produções da GSC..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <ol>
+            <li><strong>Por que não é Tipo 2:</strong> Uma única pilha inverte a ordem (<code>ww<sup>R</sup></code>), mas não consegue comparar duas cópias na mesma ordem (<code>ww</code>). Pelo Lema do Bombeamento de LLC, <code>L</code> não é Livre do Contexto.</li>
+            <li><strong>Construção da GSC (Livro Ex. 5, p. 146):</strong> Usa pares de terminais codificados em variáveis <code>&lt;aa&gt;, &lt;ab&gt;, &lt;ba&gt;, &lt;bb&gt;</code> para não encolher na finalização (<code>|&alpha;| &le; |&beta;|</code>):
+              <div class="formula">
+                S &rarr; XY | aa | bb | &varepsilon;<br/>
+                X &rarr; XaA | XbB | aa&lt;aa&gt; | ab&lt;ab&gt; | ba&lt;ba&gt; | bb&lt;bb&gt;<br/>
+                Aa &rarr; aA, &nbsp; Ab &rarr; bA, &nbsp; AY &rarr; Ya, &nbsp; Ba &rarr; aB, &nbsp; Bb &rarr; bB, &nbsp; BY &rarr; Yb<br/>
+                &lt;xy&gt;a &rarr; a&lt;xy&gt;, &nbsp; &lt;xy&gt;b &rarr; b&lt;xy&gt;, &nbsp; &lt;xy&gt;Y &rarr; xy &nbsp; (para x, y &isin; {a, b})
+              </div>
+            </li>
+            <li><strong>Nota:</strong> <code>S &rarr; &varepsilon;</code> é permitido na Def. 4.10 pois <code>S</code> não ocorre no lado direito de nenhuma produção.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício C4 — Linguagem Recursiva vs. Enumerável Recursivamente (Tipo 0)</div>
+        <p>Explique passo a passo por que toda linguagem Tipo 1 é Recursiva, mas existe linguagem Tipo 0 que não é Recursiva (citando os Teoremas 4.5, 4.6 e 4.7 do livro).</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Explique com base nos Teoremas 4.5, 4.6, 4.7 e no ALL..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <ol>
+            <li><strong>Toda Tipo 1 é Recursiva:</strong> Um ALL possui no máximo <code>N &le; |Q| &middot; (m+2) &middot; |&Gamma;|<sup>m</sup></code> configurações para uma entrada de tamanho <code>n</code>. Como o grafo de configurações é finito, podemos decidir em tempo finito se existe caminho até <code>q<sub>aceita</sub></code> (sem loop). Logo, toda LSC é decidível (Recursiva).</li>
+            <li><strong>Tipo 0 não-Recursiva:</strong> Pelo Teorema 4.7, <code>L = {X<sub>i</sub> | X<sub>i</sub> é aceita por T<sub>i</sub>}</code> é Enumerável Recursivamente (basta simular <code>T<sub>i</sub></code> sobre <code>X<sub>i</sub></code>), mas não é Recursiva porque seu complemento <code>{X<sub>i</sub> | X<sub>i</sub> não é aceita por T<sub>i</sub>}</code> não é Enumerável Recursivamente (Teorema 4.3), violando o Teorema 4.6.</li>
+          </ol>
+        </details>
+      </div>
     </main>
   </div>
 
