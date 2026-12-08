@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Gramáticas Livres do Contexto | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Livro-Texto (P. Blauth Menezes) &amp; Slides de Aula</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. Máquinas de Turing &amp; ALL</a></li>
+        <li><a href="quiz.html">6. Exercícios &amp; Flashcards</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#definicao">1. Definição e Exemplos (Parte 1)</a></li>
+        <li><a href="#ambiguidade">2. Árvores e Ambiguidade (Parte 2)</a></li>
+        <li><a href="#simplificacao">3. Simplificação de GLCs</a></li>
+        <li><a href="#fnc">4. Forma Normal de Chomsky (Parte 3)</a></li>
+        <li><a href="#fng">5. Forma Normal de Greibach (Geral)</a></li>
+        <li><a href="#reconhecimento">6. Algoritmos CYK e Early (Livro)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 3 &bull; gramatica_livre_de_contexto*.pdf (4 PDFs) + Livro Cap. 3</div>
+        <h1>Gramáticas Livres do Contexto (GLC)</h1>
+        <p class="doc-lead">
+          Fundamentos, derivações à esquerda/direita, árvores sintáticas, ambiguidade,
+          simplificação em 3 etapas, Formas Normais de Chomsky (FNC) e Greibach (FNG)
+          com exemplos resolvidos e algoritmos CYK e Early.
+        </p>
+      </header>
+
+      <h2 id="definicao">1. Definição Formal e Exemplos dos Slides (Parte 1)</h2>
+      <div class="box">
+        <div class="box-title">Definição Formal</div>
+        <div class="formula">
+          G = (V, T, S, P) &nbsp;&nbsp;onde toda produção tem a forma: &nbsp; A &rarr; &alpha;, &nbsp; A &isin; V, &nbsp; &alpha; &isin; (V &cup; T)*
+        </div>
+        <p style="margin-bottom:0">
+          O lado esquerdo possui <strong>exatamente uma variável</strong> (não depende de contexto).
+          Exemplos dos slides: <code>aⁿbᵐ</code> (<code>S&rarr;AB, A&rarr;a|aA, B&rarr;b|bB</code>),
+          <code>aⁿbⁿ</code> (<code>S&rarr;aSb|&lambda;</code>), palíndromos <code>wwᴿ</code> (<code>S&rarr;aSa|bSb|&lambda;</code>)
+          e expressões aritméticas (<code>S&rarr;S+S|S*S|(S)|a</code>).
+        </p>
+      </div>
+
+      <h2 id="ambiguidade">2. Árvores de Derivação e Ambiguidade (Parte 2)</h2>
+      <p>
+        Uma GLC é <strong>ambígua</strong> se existe alguma cadeia com <strong>duas ou mais árvores de derivação</strong>
+        (ou duas derivações mais à esquerda distintas). Uma linguagem é <strong>inerentemente ambígua</strong>
+        se <em>toda</em> GLC que a gera é ambígua (ex.: <code>{aⁿbⁿcᵐ} &cup; {aⁿbᵐcᵐ}</code>).
+      </p>
+
+      <div class="figure">
+        <svg viewBox="0 0 600 190" width="560" height="175" role="img" aria-label="Duas árvores para a+a*a">
+          <text x="145" y="18" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#1b365d">Árvore 1: a + (a * a)</text>
+          <text x="145" y="42" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14">S</text>
+          <line x1="138" y1="47" x2="75" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="145" y1="47" x2="145" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="152" y1="47" x2="215" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <text x="75" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <text x="145" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">+</text>
+          <text x="215" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <line x1="75" y1="101" x2="75" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <text x="75" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+          <line x1="208" y1="101" x2="170" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="215" y1="101" x2="215" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="222" y1="101" x2="260" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <text x="170" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <text x="215" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">*</text>
+          <text x="260" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <line x1="170" y1="151" x2="170" y2="172" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="260" y1="151" x2="260" y2="172" stroke="#57534e" stroke-width="1.4"/>
+          <text x="170" y="184" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+          <text x="260" y="184" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+
+          <line x1="305" y1="15" x2="305" y2="180" stroke="#dedcd5" stroke-dasharray="4,4"/>
+
+          <text x="455" y="18" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#7f1d1d">Árvore 2: (a + a) * a</text>
+          <text x="455" y="42" text-anchor="middle" font-family="Consolas,monospace" font-weight="bold" font-size="14">S</text>
+          <line x1="448" y1="47" x2="385" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="455" y1="47" x2="455" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="462" y1="47" x2="525" y2="82" stroke="#57534e" stroke-width="1.4"/>
+          <text x="385" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <text x="455" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">*</text>
+          <text x="525" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <line x1="525" y1="101" x2="525" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <text x="525" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+          <line x1="378" y1="101" x2="340" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="385" y1="101" x2="385" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="392" y1="101" x2="430" y2="132" stroke="#57534e" stroke-width="1.4"/>
+          <text x="340" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <text x="385" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">+</text>
+          <text x="430" y="146" text-anchor="middle" font-family="Consolas,monospace" font-size="13">S</text>
+          <line x1="340" y1="151" x2="340" y2="172" stroke="#57534e" stroke-width="1.4"/>
+          <line x1="430" y1="151" x2="430" y2="172" stroke="#57534e" stroke-width="1.4"/>
+          <text x="340" y="184" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+          <text x="430" y="184" text-anchor="middle" font-family="Consolas,monospace" font-size="13" fill="#14532d">a</text>
+        </svg>
+        <div class="figcaption">Ambiguidade em <code>a + a * a</code> (<code>gramatica_livre_de_contexto_2.pdf</code>).</div>
+      </div>
+
+      <p><strong>Como remover ambiguidade (G₄ dos slides):</strong> separar em camadas <code>&lt;EXPR&gt; &rarr; &lt;EXPR&gt; + &lt;TERM&gt; | &lt;TERM&gt;</code>, <code>&lt;TERM&gt; &rarr; &lt;TERM&gt; &times; &lt;FACTOR&gt; | &lt;FACTOR&gt;</code>, <code>&lt;FACTOR&gt; &rarr; (&lt;EXPR&gt;) | a</code>.</p>
+
+      <h2 id="simplificacao">3. Simplificação de GLCs (Ordem Obrigatória!)</h2>
+      <ol>
+        <li><strong>Retirada de produções vazias (<code>A &rarr; &lambda;</code>):</strong> calcular <code>V<sub>&lambda;</sub></code> (variáveis anuláveis), gerar combinações sem as variáveis anuláveis e reincluir <code>S &rarr; &lambda;</code> apenas se <code>S &isin; V<sub>&lambda;</sub></code>.</li>
+        <li><strong>Retirada de produções unitárias (<code>A &rarr; B</code>):</strong> calcular <code>fecho-A</code> para cada variável e copiar produções não-unitárias de <code>B</code> para <code>A</code>.</li>
+        <li><strong>Retirada de símbolos inúteis:</strong> primeiro manter apenas variáveis <em>produtivas</em> (que geram terminais), depois manter apenas símbolos <em>atingíveis</em> a partir de <code>S</code>.</li>
+      </ol>
+
+      <div class="box exemplo">
+        <div class="box-title">Exemplo Completo dos Slides (Parte 2)</div>
+        <p><code>P = { S &rarr; aXa | bXb | &lambda;, &nbsp; X &rarr; a | b | Y, &nbsp; Y &rarr; ab | &lambda; }</code></p>
+        <details>
+          <summary>Ver passo a passo das 3 etapas</summary>
+          <ol>
+            <li><strong>Vazias:</strong> <code>V<sub>&lambda;</sub> = {S, X, Y}</code> &rarr; gera <code>S &rarr; aa | bb</code> e mantém <code>S &rarr; &lambda;</code>; remove <code>Y &rarr; &lambda;</code>.</li>
+            <li><strong>Unitárias:</strong> <code>fecho-X = {Y}</code> &rarr; remove <code>X &rarr; Y</code> e adiciona <code>X &rarr; ab</code>.</li>
+            <li><strong>Inúteis:</strong> todas são produtivas, mas <code>Y</code> torna-se <strong>inatingível</strong> a partir de <code>S</code> e é removido. Resultado final: <code>S &rarr; aXa | bXb | aa | bb | &lambda;</code> e <code>X &rarr; a | b | ab</code>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <h2 id="fnc">4. Forma Normal de Chomsky — FNC (Parte 3)</h2>
+      <p>Todas as produções são da forma <code>A &rarr; BC</code> ou <code>A &rarr; a</code> (e <code>S &rarr; &lambda;</code> se <code>&lambda; &isin; L(G)</code>).</p>
+      <ol>
+        <li><strong>Etapa 1:</strong> Simplificar a gramática (vazias &rarr; unitárias &rarr; inúteis).</li>
+        <li><strong>Etapa 2:</strong> Em produções de comprimento &ge; 2, substituir cada terminal <code>a</code> por uma variável auxiliar <code>T<sub>a</sub> &rarr; a</code>.</li>
+        <li><strong>Etapa 3:</strong> Binarizar lados direitos com &ge; 3 variáveis em cascata (<code>A &rarr; BCD</code> vira <code>A &rarr; BF, F &rarr; CD</code>).</li>
+      </ol>
+
+      <div class="box exemplo">
+        <div class="box-title">Exemplo 1 dos Slides: E &rarr; E+E | E*E | [E] | x</div>
+        <p style="margin-bottom:0">
+          Etapa 2 cria <code>M&rarr;+</code>, <code>V&rarr;*</code>, <code>C¹&rarr;[</code>, <code>C²&rarr;]</code>.
+          Etapa 3 binariza: <code>E &rarr; ED¹ | ED² | C¹D³ | x</code>, com <code>D¹&rarr;ME</code>, <code>D²&rarr;VE</code>, <code>D³&rarr;EC²</code>.
+        </p>
+      </div>
+
+      <h2 id="fng">5. Forma Normal de Greibach — FNG (<code>gramatica_livre_de_contexto_Geral.pdf</code>)</h2>
+      <p>
+        Todas as produções têm a forma <code>A &rarr; a&alpha;</code> (um terminal seguido de zero ou mais variáveis).
+        Garante derivação de uma palavra de tamanho <code>n</code> em <code>n</code> passos e <strong>elimina recursão à esquerda</strong>.
+      </p>
+      <ol>
+        <li>Simplificar a gramática.</li>
+        <li>Renomear variáveis em ordem crescente <code>A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>n</sub></code> (<code>A<sub>1</sub> = S</code>).</li>
+        <li>Garantir <code>A<sub>r</sub> &rarr; A<sub>s</sub>&alpha;</code> com <code>r &lt; s</code> e eliminar recursão à esquerda direta (<code>A<sub>r</sub> &rarr; A<sub>r</sub>&alpha;</code>) usando variável auxiliar <code>B<sub>r</sub></code>.</li>
+        <li>Substituir de trás para frente (<code>A<sub>n-1</sub> .. A<sub>1</sub></code>) e nas auxiliares <code>B<sub>i</sub></code> até todas iniciarem por terminal.</li>
+      </ol>
+
+      <h2 id="reconhecimento">6. Algoritmos de Reconhecimento (Livro Seção 3.9)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Algoritmo</th><th>Estratégia</th><th>Requisito</th><th>Complexidade</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AP Descendente / FNG</strong></td><td>Top-down (simula derivação mais à esquerda)</td><td>Sem recursão à esquerda (ou FNG)</td><td>Exponencial <code>O(k<sup>|w|</sup>)</code></td></tr>
+            <tr><td><strong>Cocke-Younger-Kasami (CYK)</strong></td><td>Bottom-up (tabela triangular)</td><td><strong>FNC</strong></td><td><code>O(|w|³)</code></td></tr>
+            <tr><td><strong>Algoritmo de Early</strong></td><td>Top-down com conjuntos <code>D<sub>0</sub>..D<sub>n</sub></code></td><td>Qualquer GLC</td><td><code>O(|w|³)</code> geral; <code>O(|w|²)</code> não-ambígua; <code>O(|w|)</code> prática</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 3: Gramáticas Livres do Contexto
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

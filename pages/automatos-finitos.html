@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Autômatos Finitos (AFD) | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Livro-Texto (P. Blauth Menezes) &amp; Slides de Aula</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. Máquinas de Turing &amp; ALL</a></li>
+        <li><a href="quiz.html">6. Exercícios &amp; Flashcards</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#definicao">1. Definição Formal (5-tupla)</a></li>
+        <li><a href="#exemplo-m1">2. Exemplo M₁ dos Slides</a></li>
+        <li><a href="#exercicios-slides">3. Exercícios dos Slides</a></li>
+        <li><a href="#equivalencias">4. AFN, AFε, ER e GR (Livro)</a></li>
+        <li><a href="#propriedades">5. Bombeamento, Minimização e Saída</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 2 &bull; automatos_finitos.pdf + Livro.pdf (Cap. 2)</div>
+        <h1>Autômatos Finitos &amp; Linguagens Regulares</h1>
+        <p class="doc-lead">
+          Definição formal de AFD, todos os exemplos e exercícios resolvidos dos slides,
+          equivalência com AFN, AF&varepsilon;, Expressões Regulares e Gramáticas Regulares,
+          minimização e Máquinas de Mealy/Moore.
+        </p>
+      </header>
+
+      <h2 id="definicao">1. Definição Formal de Autômato Finito Determinístico (AFD)</h2>
+      <div class="box">
+        <div class="box-title">Definição (Slides p. 5 &amp; Livro Def. 2.1)</div>
+        <div class="formula">
+          M = (Q, &Sigma;, &delta;, q<sub>0</sub>, F) &nbsp;&nbsp;[no Livro: M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F)]<br />
+          &delta;: Q &times; &Sigma; &rarr; Q &nbsp;(função de transição determinística)
+        </div>
+        <ul>
+          <li><code>Q</code>: conjunto finito de estados.</li>
+          <li><code>&Sigma;</code>: alfabeto finito de entrada.</li>
+          <li><code>&delta;</code>: função de transição (para cada par estado-símbolo, um único estado destino).</li>
+          <li><code>q<sub>0</sub> &isin; Q</code>: estado inicial.</li>
+          <li><code>F &sube; Q</code>: conjunto de estados de aceitação (finais).</li>
+        </ul>
+      </div>
+
+      <h2 id="exemplo-m1">2. Autômato M<sub>1</sub> dos Slides (<code>automatos_finitos.pdf</code>)</h2>
+      <p>
+        <code>M<sub>1</sub> = ({q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>}, {0, 1}, &delta;, q<sub>1</sub>, {q<sub>2</sub>})</code>
+        reconhece a linguagem:
+      </p>
+      <div class="formula">
+        L(M<sub>1</sub>) = { w &isin; {0, 1}* | w contém pelo menos um 1 e um número par de zeros após o último 1 }
+      </div>
+
+      <div class="figure">
+        <svg viewBox="0 0 560 140" width="520" height="130" role="img" aria-label="Diagrama do AFD M1">
+          <defs>
+            <marker id="arr-af" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#1b365d"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="80" x2="68" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-af)"/>
+          <circle cx="95" cy="80" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="95" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₁</text>
+          <path d="M 83,61 C 75,28 115,28 107,61" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-af)"/>
+          <text x="95" y="25" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0</text>
+
+          <line x1="117" y1="80" x2="233" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-af)"/>
+          <text x="175" y="72" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1</text>
+
+          <circle cx="260" cy="80" r="22" fill="#f0fdf4" stroke="#14532d" stroke-width="2"/>
+          <circle cx="260" cy="80" r="17" fill="none" stroke="#14532d" stroke-width="1.5"/>
+          <text x="260" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₂</text>
+          <path d="M 248,61 C 240,28 280,28 272,61" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-af)"/>
+          <text x="260" y="25" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1</text>
+
+          <path d="M 281,70 Q 345,45 403,70" fill="none" stroke="#1b365d" stroke-width="1.7" marker-end="url(#arr-af)"/>
+          <text x="342" y="50" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0</text>
+          <path d="M 403,90 Q 345,115 281,90" fill="none" stroke="#1b365d" stroke-width="1.7" marker-end="url(#arr-af)"/>
+          <text x="342" y="118" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0, 1</text>
+
+          <circle cx="425" cy="80" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="425" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₃</text>
+        </svg>
+        <div class="figcaption">Figura 2.1 — Diagrama de estados de M₁ (Slides 2–5 de <code>automatos_finitos.pdf</code>).</div>
+      </div>
+
+      <p><strong>Execução passo a passo para <code>1101</code> (Slide 3):</strong> <code>q<sub>1</sub> &xrightarrow{1} q<sub>2</sub> &xrightarrow{1} q<sub>2</sub> &xrightarrow{0} q<sub>3</sub> &xrightarrow{1} q<sub>2</sub> &isin; F</code> &rarr; <strong>Aceita</strong>.</p>
+
+      <h2 id="exercicios-slides">3. Exercícios Resolvidos dos Slides</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício 1 (Slide 4) — Cadeias testadas em M₁</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cadeia</th><th>Caminho</th><th>Resultado</th><th>Motivo</th></tr></thead>
+            <tbody>
+              <tr><td><code>100</code></td><td>q₁ &rarr; q₂ &rarr; q₃ &rarr; q₂</td><td><strong>Aceita</strong></td><td>2 zeros (par) após o último <code>1</code></td></tr>
+              <tr><td><code>0100</code></td><td>q₁ &rarr; q₁ &rarr; q₂ &rarr; q₃ &rarr; q₂</td><td><strong>Aceita</strong></td><td>2 zeros (par) após o último <code>1</code></td></tr>
+              <tr><td><code>110000</code></td><td>q₁ &rarr; q₂ &rarr; q₂ &rarr; q₃ &rarr; q₂ &rarr; q₃ &rarr; q₂</td><td><strong>Aceita</strong></td><td>4 zeros (par) após o último <code>1</code></td></tr>
+              <tr><td><code>0</code></td><td>q₁ &rarr; q₁</td><td><strong>Rejeita</strong></td><td>Não contém nenhum <code>1</code></td></tr>
+              <tr><td><code>10</code></td><td>q₁ &rarr; q₂ &rarr; q₃</td><td><strong>Rejeita</strong></td><td>1 zero (ímpar) após o último <code>1</code></td></tr>
+              <tr><td><code>1000</code></td><td>q₁ &rarr; q₂ &rarr; q₃ &rarr; q₂ &rarr; q₃</td><td><strong>Rejeita</strong></td><td>3 zeros (ímpar) após o último <code>1</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício 2 (Slide 7) — AFD sobre {a, b}</div>
+        <p>Transições: <code>S₀ &xrightarrow{b} S₁</code>, <code>S₁ &xrightarrow{a} S₂</code>, <code>S₂ &xrightarrow{b} S₁</code>, <code>S₁ &xrightarrow{b} S₃</code> (<code>S₃</code> aceitação; transições ausentes rejeitam).</p>
+        <details>
+          <summary>Ver resolução das cadeias do Slide 7</summary>
+          <ul>
+            <li><code>babb</code>: <code>S₀ &rarr; S₁ &rarr; S₂ &rarr; S₁ &rarr; S₃</code> &rarr; <strong>Aceita</strong></li>
+            <li><code>babababab</code>: termina em <code>S₁ &notin; F</code> &rarr; <strong>Rejeita</strong></li>
+            <li><code>bababababb</code>: termina em <code>S₃ &isin; F</code> &rarr; <strong>Aceita</strong></li>
+            <li><code>ababababb</code>: sem transição para <code>a</code> em <code>S₀</code> &rarr; <strong>Rejeita</strong></li>
+            <li><code>babbb</code>: após <code>babb</code> chega em <code>S₃</code>, sem transição para o último <code>b</code> &rarr; <strong>Rejeita</strong></li>
+            <li><code>baabb</code>: em <code>S₂</code> não há transição para <code>a</code> &rarr; <strong>Rejeita</strong></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício 3 (Slide 8) e Exercício 4 (Slide 9)</div>
+        <p><strong>Slide 8:</strong> <code>S₀ &xrightarrow{b} S₁</code>, <code>S₁ &xrightarrow{a} S₁</code>, <code>S₁ &xrightarrow{b} S₂</code>, <code>S₂ &xrightarrow{a} S₃</code> (aceita padrão <code>ba*ba</code>).</p>
+        <p><strong>Slide 9:</strong> <code>S₀ &xrightarrow{a} S₁ &xrightarrow{b} S₂</code>, <code>S₂ &xrightarrow{b} S₂</code>, <code>S₂ &xrightarrow{a} S₃</code>, <code>S₃ &xrightarrow{a} S₄</code>, <code>S₄ &xrightarrow{b} S₃</code>.</p>
+        <details>
+          <summary>Ver resolução dos Slides 8 e 9</summary>
+          <p><strong>Slide 8:</strong> <code>baba</code> e <code>baaaaba</code> são <strong>Aceitas</strong>; <code>baaaab</code> e <code>baaaaaab</code> param em <code>S₂ &notin; F</code> (<strong>Rejeitas</strong>).</p>
+          <p><strong>Slide 9 (m &ge; 1, n &ge; 0):</strong></p>
+          <ul>
+            <li><code>ab<sup>m</sup>(ab)<sup>n</sup>ba</code>: <strong>Rejeita</strong> (de <code>S₃</code> não sai <code>b</code>).</li>
+            <li><code>ab<sup>m</sup>ab(ba)<sup>n</sup></code>: <strong>Rejeita</strong> (em <code>S₂</code> lê <code>a &rarr; S₃</code>, mas depois lê <code>b</code> sem transição).</li>
+            <li><code>ab<sup>m</sup>ba(ab)<sup>n</sup></code>: <strong>Aceita</strong> (<code>S₀ &rarr; S₁ &rarr; S₂ &rarr; S₂ &rarr; S₃ &rarr; S₃ &isin; F</code>).</li>
+          </ul>
+        </details>
+      </div>
+
+      <h2 id="equivalencias">4. AFN, AF&varepsilon;, Expressões e Gramáticas Regulares (Livro Cap. 2)</h2>
+      <p>Todos os formalismos abaixo são equivalentes e definem exatamente as <strong>Linguagens Regulares (Tipo 3)</strong>:</p>
+      <ul>
+        <li><strong>AFN (Def. 2.5):</strong> <code>&delta;: Q &times; &Sigma; &rarr; 2<sup>Q</sup></code>. Aceita se pelo menos um caminho alternativo termina em <code>F</code>. Conversão AFN &rarr; AFD (Teorema 2.7) cria estados como combinações de estados de <code>Q</code>.</li>
+        <li><strong>AF&varepsilon; (Def. 2.8):</strong> permite movimentos vazios <code>&delta;(q, &varepsilon;)</code>. Usa a função <code>FECHO-&varepsilon;(q)</code> (Def. 2.9) para converter AF&varepsilon; &rarr; AFN (Teorema 2.11).</li>
+        <li><strong>Expressão Regular (Def. 2.12):</strong> construída indutivamente por <code>&empty;</code>, <code>&varepsilon;</code>, símbolo <code>x</code>, união <code>(r+s)</code>, concatenação <code>(rs)</code> e fecho de Kleene <code>(r*)</code>.</li>
+        <li><strong>Gramática Regular (Def. 2.15–2.17):</strong> qualquer Gramática Linear (GLD: <code>A &rarr; wB | w</code>; GLE: <code>A &rarr; Bw | w</code>; ou unitárias GLUD/GLUE com <code>|w| &le; 1</code>).</li>
+      </ul>
+
+      <h2 id="propriedades">5. Bombeamento, Minimização e Autômatos com Saída</h2>
+      <div class="box teorema">
+        <div class="box-title">Lema 2.20 — Lema do Bombeamento para Linguagens Regulares</div>
+        <p style="margin-bottom:0">
+          Se <code>L</code> é Regular, existe uma constante <code>n</code> (número de estados do AFD) tal que toda palavra <code>w &isin; L</code>
+          com <code>|w| &ge; n</code> pode ser dividida em <code>w = uvz</code> com <code>|uv| &le; n</code>, <code>|v| &ge; 1</code> e <code>uv<sup>i</sup>z &isin; L</code> para todo <code>i &ge; 0</code>.
+          Exemplo 19: prova que <code>{w | #a(w) = #b(w)}</code> não é Regular tomando <code>w = aⁿbⁿ</code>.
+        </p>
+      </div>
+      <ul>
+        <li><strong>Decisão (Teorema 2.22):</strong> <code>L</code> é vazia sse não aceita nenhuma palavra com <code>|w| &lt; n</code>; é infinita sse aceita alguma palavra com <code>n &le; |w| &lt; 2n</code>.</li>
+        <li><strong>Minimização de AFD (Def. 2.25–2.26):</strong> exige AFD determinístico, sem estados inacessíveis e com função programa total (introduzindo estado artificial <code>d</code>). Constrói-se tabela triangular de pares, marca-se <code>{final, não-final}</code> e propaga-se não-equivalência; ao final, unificam-se pares não-marcados e excluem-se estados inúteis.</li>
+        <li><strong>Máquina de Mealy (6-upla):</strong> saída nas transições (<code>&delta;: Q &times; &Sigma; &rarr; Q &times; &Delta;*</code>).</li>
+        <li><strong>Máquina de Moore (7-upla):</strong> saída nos estados (<code>&delta;<sub>S</sub>: Q &rarr; &Delta;*</code>). Equivalentes a Mealy para entradas não-vazias (Teoremas 2.31 e 2.32).</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 2: Autômatos Finitos
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

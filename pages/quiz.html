@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. 5 Questões Abertas &amp; Quiz | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#questoes-abertas">1. As 5 Questões Abertas (Prova)</a></li>
+        <li><a href="#simulado">2. Quiz Rápido</a></li>
+        <li><a href="#flashcards">3. Flashcards de Fórmulas</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 6 &bull; Treino para Prova Discursiva</div>
+        <h1>5 Questões Abertas (Montagem Completa de Fórmulas) &amp; Quiz</h1>
+        <p class="doc-lead">
+          Treine a escrita completa da tupla formal, função de transição (&delta;) ou produções (P),
+          e traço de configurações (C<sub>t</sub>) para MT (Fita Finita/Bilateral), ALL e Hierarquia de Chomsky.
+        </p>
+      </header>
+
+      <h2 id="questoes-abertas">1. Simulado Discursivo: 5 Questões Abertas Estilo Prova</h2>
+
+      <!-- QUESTÃO 1 -->
+      <div class="box exemplo">
+        <div class="box-title">Questão 1 — MT Transformadora (Fita Bilateral / Entrada Finita): Complemento de 2</div>
+        <p>
+          Construa uma Máquina de Turing determinística <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, A, R)</code>
+          que receba um número binário não vazio sobre <code>&Sigma; = {0, 1}</code> e calcule o seu <strong>Complemento de 2</strong>
+          (regra: da direita para a esquerda, manter todos os <code>0</code>s iniciais e o primeiro <code>1</code> encontrado;
+          a partir daí, inverter todos os bits restantes à esquerda: <code>0 &harr; 1</code>).
+        </p>
+        <p><strong>Pede-se:</strong> (a) A 7-upla completa; (b) A tabela de transição <code>&delta;</code>; (c) O traço de configurações <code>C<sub>t</sub> = (q<sub>t</sub>, h<sub>t</sub>, T<sub>t</sub>)</code> para a entrada <code>1010</code>.</p>
+        <textarea rows="4" style="width:100%; padding:0.6rem; font-family:Consolas,monospace; margin-bottom:0.6rem; border:1px solid #dedcd5;" placeholder="Rascunhe aqui sua 7-upla, tabela δ e configurações C0, C1, ..."></textarea>
+        <details>
+          <summary>Ver Resolução Completa (Fórmula + Tabela &delta; + Traço)</summary>
+          <p><strong>(a) 7-upla Formal:</strong></p>
+          <div class="formula">
+            M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, A, R)<br/>
+            Q = {V, B, I, A, R}, &nbsp; &Sigma; = {0, 1}, &nbsp; &Gamma; = {0, 1, □}, &nbsp; q<sub>0</sub> = V
+          </div>
+          <p>Papéis dos estados: <code>V</code> (varre até o fim à direita); <code>B</code> (busca o primeiro <code>1</code> da direita para a esquerda); <code>I</code> (inverte os bits restantes à esquerda até <code>□</code>).</p>
+          <p><strong>(b) Tabela de Transição &delta;</strong> (pares omitidos vão para <code>R</code> mantendo símbolo e <code>P</code>):</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>q</th><th>Lê</th><th>q'</th><th>Escreve</th><th>Move</th></tr></thead>
+              <tbody>
+                <tr><td>V</td><td>0</td><td>V</td><td>0</td><td>D</td></tr>
+                <tr><td>V</td><td>1</td><td>V</td><td>1</td><td>D</td></tr>
+                <tr><td>V</td><td>□</td><td>B</td><td>□</td><td>E</td></tr>
+                <tr><td>B</td><td>0</td><td>B</td><td>0</td><td>E</td></tr>
+                <tr><td>B</td><td>1</td><td>I</td><td>1</td><td>E</td></tr>
+                <tr><td>B</td><td>□</td><td>A</td><td>□</td><td>P</td></tr>
+                <tr><td>I</td><td>0</td><td>I</td><td>1</td><td>E</td></tr>
+                <tr><td>I</td><td>1</td><td>I</td><td>0</td><td>E</td></tr>
+                <tr><td>I</td><td>□</td><td>A</td><td>□</td><td>P</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>(c) Traço para <code>1010</code> (resultado esperado: <code>0110</code>):</strong></p>
+          <div class="formula">
+            C<sub>0</sub> = (V, 0, 1010) &vdash; C<sub>1</sub> = (V, 1, 1010) &vdash; C<sub>2</sub> = (V, 2, 1010) &vdash; C<sub>3</sub> = (V, 3, 1010)<br/>
+            &vdash; C<sub>4</sub> = (V, 4, 1010□) &vdash; C<sub>5</sub> = (B, 3, 1010) &vdash; C<sub>6</sub> = (B, 2, 1010)<br/>
+            &vdash; C<sub>7</sub> = (I, 1, 1010) &vdash; C<sub>8</sub> = (I, 0, 1110) &vdash; C<sub>9</sub> = (I, -1, □0110) &vdash; C<sub>10</sub> = (A, -1, □0110)
+          </div>
+        </details>
+      </div>
+
+      <!-- QUESTÃO 2 -->
+      <div class="box exemplo">
+        <div class="box-title">Questão 2 — MT Decisora (Notação do Livro — 8-upla): L = {0ⁿ1ⁿ | n &ge; 1}</div>
+        <p>
+          Usando a definição formal do livro <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, B, &copy;)</code>,
+          projete uma Máquina de Turing que decida <code>L = {0ⁿ1ⁿ | n &ge; 1}</code> (garantindo <code>LOOP(M) = &empty;</code>).
+        </p>
+        <p><strong>Pede-se:</strong> (a) A 8-upla completa; (b) A tabela de <code>&delta;</code>; (c) O processamento para <code>0011</code> (aceita) e <code>011</code> (rejeitada).</p>
+        <textarea rows="4" style="width:100%; padding:0.6rem; font-family:Consolas,monospace; margin-bottom:0.6rem; border:1px solid #dedcd5;" placeholder="Rascunhe aqui a 8-upla e a tabela δ..."></textarea>
+        <details>
+          <summary>Ver Resolução Completa (8-upla + Tabela &delta; + Processamento)</summary>
+          <p><strong>(a) 8-upla Formal:</strong></p>
+          <div class="formula">
+            M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, B, &copy;)<br/>
+            &Sigma; = {0, 1}, &nbsp; Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>}, &nbsp; F = {q<sub>4</sub>}, &nbsp; V = {X, Y}
+          </div>
+          <p><em>Atenção:</em> como <code>n &ge; 1</code>, a palavra vazia (ler <code>B</code> logo após <code>&copy;</code> em <code>q<sub>0</sub></code>) deve ser rejeitada (diferente do Exemplo 1 do livro onde <code>n &ge; 0</code>)!</p>
+          <p><strong>(b) Tabela de Transição &delta;:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>&delta;</th><th>&copy;</th><th>0</th><th>1</th><th>X</th><th>Y</th><th>B (branco)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>q<sub>0</sub></strong></td><td>(q<sub>0</sub>, &copy;, D)</td><td>(q<sub>1</sub>, X, D)</td><td>—</td><td>—</td><td>(q<sub>3</sub>, Y, D)</td><td>—</td></tr>
+                <tr><td><strong>q<sub>1</sub></strong></td><td>—</td><td>(q<sub>1</sub>, 0, D)</td><td>(q<sub>2</sub>, Y, E)</td><td>—</td><td>(q<sub>1</sub>, Y, D)</td><td>—</td></tr>
+                <tr><td><strong>q<sub>2</sub></strong></td><td>—</td><td>(q<sub>2</sub>, 0, E)</td><td>—</td><td>(q<sub>0</sub>, X, D)</td><td>(q<sub>2</sub>, Y, E)</td><td>—</td></tr>
+                <tr><td><strong>q<sub>3</sub></strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>(q<sub>3</sub>, Y, D)</td><td>(q<sub>4</sub>, B, D)</td></tr>
+                <tr><td><strong>q<sub>4</sub></strong> (F)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>(c) Execução:</strong></p>
+          <ul>
+            <li><code>0011</code>: marca 1º <code>0 &rarr; X</code> e 1º <code>1 &rarr; Y</code> (<code>©X0Y1</code>); volta para <code>X</code>; marca 2º <code>0 &rarr; X</code> e 2º <code>1 &rarr; Y</code> (<code>©XXYY</code>); em <code>q<sub>0</sub></code> lê <code>Y &rarr; q<sub>3</sub></code>, varre <code>Y</code> até <code>B</code> e vai para <code>q<sub>4</sub> &isin; F</code> (<strong>Aceita</strong>).</li>
+            <li><code>011</code>: marca 1º <code>0 &rarr; X</code> e 1º <code>1 &rarr; Y</code> (<code>©XY1</code>); em <code>q<sub>0</sub></code> lê <code>Y &rarr; q<sub>3</sub></code>; em <code>q<sub>3</sub></code> lê <code>1</code>, onde <code>&delta;(q<sub>3</sub>, 1)</code> é indefinida (<strong>Rejeita</strong>).</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- QUESTÃO 3 -->
+      <div class="box exemplo">
+        <div class="box-title">Questão 3 — ALL (Fita Limitada): L = {aᵏbᵏcᵏ | k &ge; 1} e Limite de Configurações</div>
+        <p>
+          Considere a linguagem sensível ao contexto <code>L = {a<sup>k</sup>b<sup>k</sup>c<sup>k</sup> | k &ge; 1}</code>.
+          Construa a formulação completa de um Autômato Linearmente Limitado <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>aceita</sub>, q<sub>rejeita</sub>)</code>
+          que reconheça <code>L</code> usando fronteiras <code>[</code> e <code>]</code> (<code>m = n</code>).
+        </p>
+        <p><strong>Pede-se:</strong> (a) A 7-upla completa; (b) A função <code>&delta;</code> completa; (c) O traço de configurações para <code>[abc]</code> e o cálculo do limite máximo de configurações <code>N</code> para <code>n = 3</code>.</p>
+        <textarea rows="4" style="width:100%; padding:0.6rem; font-family:Consolas,monospace; margin-bottom:0.6rem; border:1px solid #dedcd5;" placeholder="Rascunhe aqui a 7-upla, transições e cálculo de N..."></textarea>
+        <details>
+          <summary>Ver Resolução Completa (7-upla + &delta; + Traço + Cálculo de N)</summary>
+          <p><strong>(a) 7-upla Formal:</strong></p>
+          <div class="formula">
+            Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>, q<sub>5</sub>, q<sub>6</sub>, q<sub>7</sub>, q<sub>8</sub>, q<sub>9</sub>, q<sub>10</sub>}<br/>
+            &Sigma; = {a, b, c}, &nbsp; &Gamma; = {a, b, c, X, Y, Z, [, ]}, &nbsp; q<sub>aceita</sub> = q<sub>9</sub>, &nbsp; q<sub>rejeita</sub> = q<sub>10</sub>
+          </div>
+          <p><strong>(b) Regras &delta;(q, s) = (r, t, d):</strong> (ver tabela completa na Seção 4 do Módulo 5). Em resumo: <code>q<sub>0</sub>..q<sub>3</sub></code> validam <code>a⁺b⁺c⁺</code>; <code>q<sub>4</sub></code> volta a <code>[</code>; <code>q<sub>5</sub></code> marca <code>a&rarr;X</code> (ou vai a <code>q<sub>8</sub></code> ao ler <code>Y</code>); <code>q<sub>6</sub></code> marca <code>b&rarr;Y</code>; <code>q<sub>7</sub></code> marca <code>c&rarr;Z</code> e volta a <code>q<sub>4</sub></code>; <code>q<sub>8</sub></code> confirma apenas <code>Y, Z</code> até <code>] &rarr; q<sub>9</sub></code>.</p>
+          <p><strong>(c) Traço inicial e final para <code>[abc]</code> (18 passos):</strong></p>
+          <div class="formula">
+            (q<sub>0</sub>, 1, [abc]) &vdash; (q<sub>1</sub>, 2, [abc]) &vdash; (q<sub>2</sub>, 3, [abc]) &vdash; (q<sub>3</sub>, 4, [abc]) &vdash; (q<sub>4</sub>, 3, [abc]) &vdash; ... &vdash; (q<sub>4</sub>, 0, [abc])<br/>
+            &vdash; (q<sub>5</sub>, 1, [abc]) &vdash; (q<sub>6</sub>, 2, [Xbc]) &vdash; (q<sub>7</sub>, 3, [XYc]) &vdash; (q<sub>4</sub>, 2, [XYZ]) &vdash; ... &vdash; (q<sub>5</sub>, 1, [XYZ])<br/>
+            &vdash; (q<sub>5</sub>, 2, [XYZ]) &vdash; (q<sub>8</sub>, 3, [XYZ]) &vdash; (q<sub>8</sub>, 4, [XYZ]) &vdash; (q<sub>9</sub>, 4, [XYZ]) [ACEITA]
+          </div>
+          <p><strong>Limite de configurações para <code>m = n = 3</code>:</strong> <code>|Q| = 11</code>, <code>m + 2 = 5</code>, <code>|&Gamma;| = 8</code> &rarr; <code>N &le; 11 &times; 5 &times; 8³ = 55 &times; 512 = 28.160</code> configurações.</p>
+        </details>
+      </div>
+
+      <!-- QUESTÃO 4 -->
+      <div class="box exemplo">
+        <div class="box-title">Questão 4 — ALL para Linguagem das Cópias: L = {w#w | w &isin; {0, 1}*}</div>
+        <p>
+          Projete um ALL determinístico <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>A</sub>, q<sub>R</sub>)</code>
+          que reconheça <code>L = {w#w | w &isin; {0, 1}*}</code> (ex.: aceita <code>#</code> e <code>10#10</code>; rejeita <code>10#11</code> e <code>1010</code>).
+        </p>
+        <p><strong>Pede-se:</strong> (a) A 7-upla completa; (b) A função <code>&delta;</code> completa explicando como o controle memoriza o bit lido; (c) O traço para <code>[10#10]</code>.</p>
+        <textarea rows="4" style="width:100%; padding:0.6rem; font-family:Consolas,monospace; margin-bottom:0.6rem; border:1px solid #dedcd5;" placeholder="Rascunhe aqui os estados (incluindo busca de 0 e busca de 1) e a tabela δ..."></textarea>
+        <details>
+          <summary>Ver Resolução Completa (7-upla + &delta; + Traço)</summary>
+          <p><strong>(a) 7-upla Formal:</strong></p>
+          <div class="formula">
+            Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>, q<sub>5</sub>, q<sub>6</sub>, q<sub>A</sub>, q<sub>R</sub>}<br/>
+            &Sigma; = {0, 1, #}, &nbsp; &Gamma; = {0, 1, #, X, Y, [, ]}
+          </div>
+          <p>Papéis: <code>q<sub>0</sub></code> (valida formato <code>{0,1}*#{0,1}*</code> e volta a <code>[</code> em <code>q<sub>1</sub></code>); <code>q<sub>2</sub></code> (lê próximo bit livre à esquerda: se <code>0</code> marca <code>X</code> e vai para <code>q<sub>3</sub></code>; se <code>1</code> marca <code>X</code> e vai para <code>q<sub>4</sub></code>; se <code>#</code> vai para <code>q<sub>6</sub></code>); <code>q<sub>3</sub></code>/<code>q<sub>4</sub></code> cruzam <code>#</code> e pulam <code>Y</code>s; <code>q<sub>5</sub></code> retorna a <code>[</code>; <code>q<sub>6</sub></code> verifica se só há <code>Y</code>s após <code>#</code>.</p>
+          <p><strong>(b) Tabela de Transição &delta;:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Estado</th><th>Lê</th><th>Escreve</th><th>Move</th><th>Próx.</th></tr></thead>
+              <tbody>
+                <tr><td>q<sub>0</sub></td><td>0 / 1 / #</td><td>mesmo</td><td>D / D / D</td><td>q<sub>0</sub> / q<sub>0</sub> / q<sub>v</sub> (ou valida até <code>]</code>)</td></tr>
+                <tr><td>q<sub>1</sub></td><td>0,1,#,X,Y / [</td><td>mesmo / [</td><td>E / D</td><td>q<sub>1</sub> / q<sub>2</sub></td></tr>
+                <tr><td>q<sub>2</sub></td><td>X / 0 / 1 / #</td><td>X / X / X / #</td><td>D</td><td>q<sub>2</sub> / q<sub>3</sub> / q<sub>4</sub> / q<sub>6</sub></td></tr>
+                <tr><td>q<sub>3</sub></td><td>0,1,#,Y</td><td>mesmo</td><td>D</td><td>q<sub>3</sub> (até achar <code>#</code> e depois <code>0</code>) &rarr; escreve <code>Y</code>, <code>E</code>, <code>q<sub>5</sub></code></td></tr>
+                <tr><td>q<sub>4</sub></td><td>0,1,#,Y</td><td>mesmo</td><td>D</td><td>q<sub>4</sub> (até achar <code>#</code> e depois <code>1</code>) &rarr; escreve <code>Y</code>, <code>E</code>, <code>q<sub>5</sub></code></td></tr>
+                <tr><td>q<sub>5</sub></td><td>0,1,#,X,Y / [</td><td>mesmo / [</td><td>E / D</td><td>q<sub>5</sub> / q<sub>2</sub></td></tr>
+                <tr><td>q<sub>6</sub></td><td>Y / ]</td><td>Y / ]</td><td>D / P</td><td>q<sub>6</sub> / q<sub>A</sub></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>Dica de prova:</em> para deixar <code>q<sub>3</sub></code> e <code>q<sub>4</sub></code> totalmente explícitos sem ambiguidade antes/depois do <code>#</code>, use dois pares de estados: <code>q<sub>3a</sub></code> (cruza <code>#</code> carregando 0) &rarr; <code>q<sub>3b</sub></code> (pula <code>Y</code>s e casa <code>0 &rarr; Y</code>) e <code>q<sub>4a</sub></code> (cruza <code>#</code> carregando 1) &rarr; <code>q<sub>4b</sub></code> (pula <code>Y</code>s e casa <code>1 &rarr; Y</code>).</p>
+          <p><strong>(c) Resumo da execução em <code>[10#10]</code>:</strong> 1ª rodada marca <code>1&rarr;X</code> (carrega 1), cruza <code>#</code> e marca <code>1&rarr;Y</code> (<code>[X0#Y0]</code>); 2ª rodada marca <code>0&rarr;X</code> (carrega 0), cruza <code>#</code> e marca <code>0&rarr;Y</code> (<code>[XX#YY]</code>); em <code>q<sub>2</sub></code> lê <code># &rarr; q<sub>6</sub></code>, lê <code>Y, Y, ] &rarr; q<sub>A</sub></code>.</p>
+        </details>
+      </div>
+
+      <!-- QUESTÃO 5 -->
+      <div class="box exemplo">
+        <div class="box-title">Questão 5 — Hierarquia de Chomsky: Classificação + Construção de Gramáticas Formais</div>
+        <p>
+          Dadas as linguagens sobre <code>&Sigma; = {a, b, c}</code>:
+          <br/><code>L<sub>1</sub> = {a<sup>n</sup>b<sup>m</sup> | n, m &ge; 1}</code>, &nbsp;
+          <code>L<sub>2</sub> = {a<sup>n</sup>b<sup>n</sup> | n &ge; 1}</code>, &nbsp;
+          <code>L<sub>3</sub> = {a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> | n &ge; 1}</code>.
+        </p>
+        <p><strong>Pede-se:</strong> (a) Classifique cada uma no menor nível da Hierarquia de Chomsky justificando; (b) Escreva a 4-upla formal <code>G = (V, T, P, S)</code> de uma gramática para cada uma respeitando as restrições do seu nível; (c) Mostre a derivação de <code>aabbcc</code> em <code>G<sub>3</sub></code>.</p>
+        <textarea rows="4" style="width:100%; padding:0.6rem; font-family:Consolas,monospace; margin-bottom:0.6rem; border:1px solid #dedcd5;" placeholder="Rascunhe aqui a classificação e as 3 gramáticas G1, G2, G3..."></textarea>
+        <details>
+          <summary>Ver Resolução Completa (Classificação + G1, G2, G3 + Derivação)</summary>
+          <p><strong>(a) Classificação:</strong></p>
+          <ul>
+            <li><code>L<sub>1</sub></code>: <strong>Tipo 3 (Regular)</strong> — não há dependência entre <code>n</code> e <code>m</code>; basta memória finita.</li>
+            <li><code>L<sub>2</sub></code>: <strong>Tipo 2 (Livre do Contexto)</strong> — exige contar/casar <code>a</code>s com <code>b</code>s (não é Regular pelo Lema do Bombeamento de LR, mas é gerada por GLC / reconhecida por AP).</li>
+            <li><code>L<sub>3</sub></code>: <strong>Tipo 1 (Sensível ao Contexto)</strong> — exige 3 contagens simultâneas (não é LLC pelo Lema do Bombeamento de LLC, mas é reconhecida por ALL e gerada por GSC não-contráctil).</li>
+          </ul>
+          <p><strong>(b) Gramáticas Formais:</strong></p>
+          <div class="formula">
+            G<sub>1</sub> (Tipo 3 — GLD): V = {S, B}, T = {a, b}, P = { S &rarr; aS | aB, &nbsp; B &rarr; bB | b }<br/>
+            G<sub>2</sub> (Tipo 2 — GLC): V = {S}, T = {a, b}, P = { S &rarr; aSb | ab }<br/>
+            G<sub>3</sub> (Tipo 1 — GSC, |&alpha;|&le;|&beta;|): V = {S, B, C}, T = {a, b, c},<br/>
+            P = { S &rarr; aSBC | aBC, &nbsp; CB &rarr; BC, &nbsp; aB &rarr; ab, &nbsp; bB &rarr; bb, &nbsp; bC &rarr; bc, &nbsp; cC &rarr; cc }
+          </div>
+          <p><em>Verificação de Tipo 1 em G<sub>3</sub>:</em> todas as produções têm <code>|&alpha;| &le; |&beta;|</code> (<code>1&le;5</code>, <code>1&le;3</code>, <code>2&le;2</code>).</p>
+          <p><strong>(c) Derivação de <code>aabbcc</code> em G<sub>3</sub>:</strong></p>
+          <div class="formula">
+            S &rArr; aSBC &rArr; a(aBC)BC = aaBCBC &rArr; aaBBCC &rArr; aabBCC &rArr; aabbCC &rArr; aabbcC &rArr; aabbcc
+          </div>
+        </details>
+      </div>
+
+      <h2 id="simulado">2. Quiz Rápido de Fixação</h2>
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <strong id="quiz-topic"></strong>
+          <span id="quiz-score" style="font-weight:600;">Pontuação: 0</span>
+        </div>
+        <p id="quiz-question" style="font-weight:600; font-size:1.04rem;"></p>
+        <div id="quiz-options"></div>
+        <p id="quiz-feedback" style="margin:0.75rem 0; font-weight:500;"></p>
+        <button id="quiz-next" class="btn" type="button" style="display:none;">Próxima Questão &rarr;</button>
+      </div>
+
+      <h2 id="flashcards">3. Flashcards de Fórmulas</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+        <span style="color:var(--ink-muted); font-size:0.9rem;">Clique no cartão para revelar a resposta.</span>
+        <strong id="fc-count" style="font-size:0.9rem;"></strong>
+      </div>
+      <div id="flashcard-box" class="flashcard">
+        <strong id="flashcard-text" style="font-size:1.05rem;"></strong>
+        <small id="flashcard-hint" style="margin-top:0.75rem; color:var(--ink-muted);"></small>
+      </div>
+      <div style="display:flex; gap:0.65rem; margin-top:0.85rem;">
+        <button id="fc-prev" class="btn btn-secondary" type="button">&larr; Anterior</button>
+        <button id="fc-next" class="btn" type="button">Próximo &rarr;</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 6: 5 Questões Abertas &amp; Quiz
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

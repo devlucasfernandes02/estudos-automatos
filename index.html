@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linguagens Formais e Autômatos — Caderno de Estudos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Livro-Texto (P. Blauth Menezes) &amp; Slides de Aula</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="pages/hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="pages/automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="pages/gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="pages/automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="pages/maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="pages/quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#apresentacao">Apresentação</a></li>
+        <li><a href="#roteiro">Roteiro de Estudo</a></li>
+        <li><a href="#fontes">Correspondência com os PDFs</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Material de Referência da Disciplina</div>
+        <h1>Guia Completo de Linguagens Formais e Autômatos</h1>
+        <p class="doc-lead">
+          Notas de aula consolidadas, definições formais, diagramas de estados dos slides,
+          algoritmos passo a passo e exercícios resolvidos.
+        </p>
+      </header>
+
+      <h2 id="apresentacao">1. Apresentação</h2>
+      <p>
+        Este caderno digital reúne o conteúdo completo do livro-texto <em>Linguagens Formais e Autômatos</em>
+        (Paulo Blauth Menezes, 3ª edição, UFRGS) e de todos os conjuntos de slides da pasta de estudos,
+        organizados por assunto para consulta rápida e preparação para provas.
+      </p>
+
+      <div class="box">
+        <div class="box-title">Três Formalismos de Estudo (Cap. 1 do Livro)</div>
+        <ul>
+          <li><strong>Operacional (Reconhecedor):</strong> autômatos e máquinas abstratas baseadas em estados (Autômato Finito, Autômato com Pilha, ALL, Máquina de Turing).</li>
+          <li><strong>Axiomático (Gerador):</strong> gramáticas com regras de produção (Regulares, Livres do Contexto, Sensíveis ao Contexto, Irrestritas).</li>
+          <li><strong>Denotacional (Funcional):</strong> caracterização composicional da linguagem (Expressões Regulares).</li>
+        </ul>
+      </div>
+
+      <h2 id="roteiro">2. Roteiro de Estudo por Módulo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Módulo</th>
+              <th>Tópicos Cobertos</th>
+              <th>Acesso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Hierarquia de Chomsky</strong></td>
+              <td>Tipos 3, 2, 1, Linguagens Recursivas e Tipo 0; inclusões próprias; fechamentos; Gramáticas de Grafos (PacMan).</td>
+              <td><a href="pages/hierarquia-chomsky.html">Abrir módulo</a></td>
+            </tr>
+            <tr>
+              <td><strong>2. Autômatos Finitos</strong></td>
+              <td>5-tupla de AFD, diagrama de M<sub>1</sub> e 4 exercícios resolvidos dos slides; AFN, AF&varepsilon;, ER, GR, Bombeamento, Minimização, Mealy e Moore.</td>
+              <td><a href="pages/automatos-finitos.html">Abrir módulo</a></td>
+            </tr>
+            <tr>
+              <td><strong>3. Gramáticas Livres do Contexto</strong></td>
+              <td>Derivações, árvores sintáticas, ambiguidade, G<sub>4</sub> não-ambígua, simplificação em 3 etapas, FNC, FNG, CYK e Early.</td>
+              <td><a href="pages/gramaticas-glc.html">Abrir módulo</a></td>
+            </tr>
+            <tr>
+              <td><strong>4. Autômatos com Pilha</strong></td>
+              <td>Definição formal, APD vs. APN, A2P, os 4 autômatos dos slides com diagramas SVG e equivalência com GLC.</td>
+              <td><a href="pages/automatos-pilha.html">Abrir módulo</a></td>
+            </tr>
+            <tr>
+              <td><strong>5. Máquinas de Turing &amp; ALL</strong></td>
+              <td>MT padrão (8-upla), todos os 10 modelos equivalentes do livro, Church-Turing, ALL (tabela de transições de a<sup>k</sup>b<sup>k</sup>c<sup>k</sup>) e as 4 MTs dos slides.</td>
+              <td><a href="pages/maquinas-turing.html">Abrir módulo</a></td>
+            </tr>
+            <tr>
+              <td><strong>6. Exercícios &amp; Flashcards</strong></td>
+              <td>Simulado interativo com gabarito comentado e flashcards de memorização de tuplas e teoremas.</td>
+              <td><a href="pages/quiz.html">Praticar</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="fontes">3. Correspondência com os PDFs Originais</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Arquivo PDF Original</th>
+              <th>Resumo Markdown</th>
+              <th>Módulo no Site</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Livro.pdf</code> (178 págs.)</td>
+              <td><code>mapeamento/livro_turing_e_chomsky.md</code></td>
+              <td><a href="pages/hierarquia-chomsky.html">Chomsky</a> e <a href="pages/maquinas-turing.html">Máquinas de Turing</a></td>
+            </tr>
+            <tr>
+              <td><code>automatos_finitos.pdf</code> (10 slides)</td>
+              <td><code>mapeamento/automatos_finitos.md</code></td>
+              <td><a href="pages/automatos-finitos.html">Autômatos Finitos</a></td>
+            </tr>
+            <tr>
+              <td><code>automatos_com_pilha.pdf</code> (7 slides)</td>
+              <td><code>mapeamento/automatos_com_pilha.md</code></td>
+              <td><a href="pages/automatos-pilha.html">Autômatos com Pilha</a></td>
+            </tr>
+            <tr>
+              <td><code>gramatica_livre_de_contexto.pdf</code>, <code>_2</code>, <code>_3</code>, <code>_Geral</code></td>
+              <td><code>mapeamento/gramatica_livre_de_contexto.md</code></td>
+              <td><a href="pages/gramaticas-glc.html">GLC</a></td>
+            </tr>
+            <tr>
+              <td><code>Autômato_linearmente_limitado.pdf</code> (39 slides)</td>
+              <td><code>mapeamento/automato_linearmente_limitado.md</code></td>
+              <td><a href="pages/maquinas-turing.html#all">ALL (MT Fita Limitada)</a></td>
+            </tr>
+            <tr>
+              <td><code>Maquina de turing com fita finita.pdf</code> (22 slides)</td>
+              <td><code>mapeamento/maquina_turing_fita_finita.md</code></td>
+              <td><a href="pages/maquinas-turing.html#aplicacoes-slides">Aplicações de MT</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Material de Estudos Offline
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
