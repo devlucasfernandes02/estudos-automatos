@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Modelo para Caderno (Exercícios &amp; Respostas) | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+        <li><a href="caderno.html">7. Modelo p/ Caderno (Copiar)</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#bloco-mt">Parte A: MT (Fita Finita) — 4 Ex.</a></li>
+        <li><a href="#bloco-all">Parte B: ALL (Fita Limitada) — 4 Ex.</a></li>
+        <li><a href="#bloco-chomsky">Parte C: Hierarquia de Chomsky — 4 Ex.</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 7 &bull; Modelo Pronto para Copiar no Caderno (12 Exercícios Resolvidos)</div>
+        <h1>Modelo de Caderno — Exercícios e Respostas Passo a Passo</h1>
+        <p class="doc-lead">
+          Coletânea completa de 12 exercícios resolvidos com toda a formulação (tupla, função &delta; / produções P,
+          passo a passo de configurações e resposta final) sobre <strong>MT Fita Finita</strong>, <strong>ALL</strong>
+          e <strong>Hierarquia de Chomsky</strong>.
+        </p>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
+          <button id="copy-caderno" class="btn" type="button">Copiar Tudo para o Caderno</button>
+          <button class="btn btn-secondary" type="button" onclick="window.print()">Imprimir / Salvar PDF</button>
+          <span id="copy-status" style="align-self:center; font-size:0.9rem; color:#14532d; font-weight:600;"></span>
+        </div>
+      </header>
+
+      <div id="caderno-texto">
+
+      <h2 id="bloco-mt">Parte A — Máquina de Turing (Fita Finita / Bilateral, Entrada Finita)</h2>
+
+      <div class="box">
+        <div class="box-title">A1. Transformador: Complemento de Bits (Inverter 0 &harr; 1)</div>
+        <p><strong>Enunciado:</strong> Construa a 7-upla, a tabela &delta; e o traço de <code>101</code> para uma MT que inverte todos os bits da entrada.</p>
+        <p><strong>Passo 1 (Tupla):</strong> <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, A, R)</code>, com <code>Q = {C, A, R}</code>, <code>&Sigma; = {0, 1}</code>, <code>&Gamma; = {0, 1, □}</code>, <code>q<sub>0</sub> = C</code>.</p>
+        <p><strong>Passo 2 (Tabela &delta;):</strong> <code>&delta;(C, 0) = (C, 1, D)</code>; &nbsp;<code>&delta;(C, 1) = (C, 0, D)</code>; &nbsp;<code>&delta;(C, □) = (A, □, P)</code>.</p>
+        <p><strong>Passo 3 (Traço para <code>101</code>):</strong> <code>(C, 0, 101) &vdash; (C, 1, 001) &vdash; (C, 2, 011) &vdash; (C, 3, 010□) &vdash; (A, 3, 010□)</code>.</p>
+        <p><strong>Resposta Final:</strong> Saída <code>010</code> em <code>n + 1 = 4</code> passos.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">A2. Transformador: Soma Unária (1ᵐ#1ⁿ &rarr; 1ᵐ⁺ⁿ)</div>
+        <p><strong>Enunciado:</strong> Construa a 7-upla, tabela &delta; e o traço de <code>11#1</code> (2 + 1 = 3).</p>
+        <p><strong>Passo 1 (Tupla):</strong> <code>Q = {L, S, F, A, R}</code>, <code>&Sigma; = {1, #}</code>, <code>&Gamma; = {1, #, □}</code>, <code>q<sub>0</sub> = L</code>.</p>
+        <p><strong>Passo 2 (Tabela &delta;):</strong> <code>&delta;(L, 1) = (L, 1, D)</code>; &nbsp;<code>&delta;(L, #) = (S, 1, D)</code>; &nbsp;<code>&delta;(S, 1) = (S, 1, D)</code>; &nbsp;<code>&delta;(S, □) = (F, □, E)</code>; &nbsp;<code>&delta;(F, 1) = (A, □, P)</code>.</p>
+        <p><strong>Passo 3 (Traço para <code>11#1</code>):</strong> <code>(L, 0, 11#1) &vdash; (L, 1, 11#1) &vdash; (L, 2, 11#1) &vdash; (S, 3, 1111) &vdash; (S, 4, 1111□) &vdash; (F, 3, 1111) &vdash; (A, 3, 111□)</code>.</p>
+        <p><strong>Resposta Final:</strong> Saída <code>111</code> em <code>m + n + 3 = 6</code> passos.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">A3. Transformador: Sucessor Binário (w + 1, caso overflow 111 &rarr; 1000)</div>
+        <p><strong>Enunciado:</strong> Construa a 7-upla, tabela &delta; e o traço de <code>111</code>.</p>
+        <p><strong>Passo 1 (Tupla):</strong> <code>Q = {V, C, A, R}</code>, <code>&Sigma; = {0, 1}</code>, <code>&Gamma; = {0, 1, □}</code>, <code>q<sub>0</sub> = V</code>.</p>
+        <p><strong>Passo 2 (Tabela &delta;):</strong> <code>&delta;(V, 0) = (V, 0, D)</code>; &nbsp;<code>&delta;(V, 1) = (V, 1, D)</code>; &nbsp;<code>&delta;(V, □) = (C, □, E)</code>; &nbsp;<code>&delta;(C, 1) = (C, 0, E)</code>; &nbsp;<code>&delta;(C, 0) = (A, 1, P)</code>; &nbsp;<code>&delta;(C, □) = (A, 1, P)</code>.</p>
+        <p><strong>Passo 3 (Traço para <code>111</code>):</strong> <code>(V, 0, 111) &vdash; (V, 1, 111) &vdash; (V, 2, 111) &vdash; (V, 3, 111□) &vdash; (C, 2, 111) &vdash; (C, 1, 110) &vdash; (C, 0, 100) &vdash; (C, -1, □000) &vdash; (A, -1, 1000)</code>.</p>
+        <p><strong>Resposta Final:</strong> Saída <code>1000</code> (usa célula <code>-1</code>) em <code>n + k + 2 = 3 + 3 + 2 = 8</code> passos.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">A4. Decisor (8-upla do Livro): L = {aⁿbⁿ | n &ge; 1}</div>
+        <p><strong>Enunciado:</strong> Construa a 8-upla, tabela &delta; e traço de <code>ab</code>.</p>
+        <p><strong>Passo 1 (Tupla):</strong> <code>M = ({a, b}, {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>}, &delta;, q<sub>0</sub>, {q<sub>4</sub>}, {A, B}, B, &copy;)</code>.</p>
+        <p><strong>Passo 2 (Tabela &delta;):</strong> <code>&delta;(q<sub>0</sub>, &copy;)=(q<sub>0</sub>,&copy;,D)</code>; &nbsp;<code>&delta;(q<sub>0</sub>, a)=(q<sub>1</sub>,A,D)</code>; &nbsp;<code>&delta;(q<sub>0</sub>, B)=(q<sub>3</sub>,B,D)</code>; &nbsp;<code>&delta;(q<sub>1</sub>, a)=(q<sub>1</sub>,a,D)</code>; &nbsp;<code>&delta;(q<sub>1</sub>, B)=(q<sub>1</sub>,B,D)</code>; &nbsp;<code>&delta;(q<sub>1</sub>, b)=(q<sub>2</sub>,B,E)</code>; &nbsp;<code>&delta;(q<sub>2</sub>, a)=(q<sub>2</sub>,a,E)</code>; &nbsp;<code>&delta;(q<sub>2</sub>, B)=(q<sub>2</sub>,B,E)</code>; &nbsp;<code>&delta;(q<sub>2</sub>, A)=(q<sub>0</sub>,A,D)</code>; &nbsp;<code>&delta;(q<sub>3</sub>, B)=(q<sub>3</sub>,B,D)</code>; &nbsp;<code>&delta;(q<sub>3</sub>, B<sub>branco</sub>)=(q<sub>4</sub>,B<sub>branco</sub>,D)</code>.</p>
+        <p><strong>Passo 3 (Traço para <code>©ab</code>):</strong> <code>q<sub>0</sub>(&copy;) &rarr; q<sub>0</sub>(a)&rarr;A &rarr; q<sub>1</sub>(b)&rarr;B &rarr; q<sub>2</sub>(A) &rarr; q<sub>0</sub>(B) &rarr; q<sub>3</sub>(branco) &rarr; q<sub>4</sub></code>.</p>
+        <p><strong>Resposta Final:</strong> <strong>Aceita</strong> em <code>q<sub>4</sub></code> (<code>©</code> e <code>ab</code> com <code>B<sub>branco</sub></code> rejeitado em <code>q<sub>0</sub></code> pois <code>n &ge; 1</code>).</p>
+      </div>
+
+      <h2 id="bloco-all">Parte B — Autômato Linearmente Limitado (ALL — Fita Limitada)</h2>
+
+      <div class="box">
+        <div class="box-title">B1. ALL para L = {a<sup>k</sup>b<sup>k</sup>c<sup>k</sup> | k &ge; 1}</div>
+        <p><strong>Passo 1 (Tupla):</strong> <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>9</sub>, q<sub>10</sub>)</code>, <code>Q = {q<sub>0</sub>..q<sub>10</sub>}</code>, <code>&Sigma; = {a, b, c}</code>, <code>&Gamma; = {a, b, c, X, Y, Z, [, ]}</code>.</p>
+        <p><strong>Passo 2 (Transições):</strong> (1) Validação <code>a⁺b⁺c⁺</code>: <code>q<sub>0</sub>(a)&rarr;(q<sub>1</sub>,a,D)</code>, <code>q<sub>1</sub>(a)&rarr;(q<sub>1</sub>,a,D)</code>, <code>q<sub>1</sub>(b)&rarr;(q<sub>2</sub>,b,D)</code>, <code>q<sub>2</sub>(b)&rarr;(q<sub>2</sub>,b,D)</code>, <code>q<sub>2</sub>(c)&rarr;(q<sub>3</sub>,c,D)</code>, <code>q<sub>3</sub>(c)&rarr;(q<sub>3</sub>,c,D)</code>, <code>q<sub>3</sub>(])&rarr;(q<sub>4</sub>,],E)</code>; (2) Retorno: <code>q<sub>4</sub>(a,b,c,X,Y,Z)&rarr;(q<sub>4</sub>,mesmo,E)</code>, <code>q<sub>4</sub>([)&rarr;(q<sub>5</sub>,[,D)</code>; (3) Marcação: <code>q<sub>5</sub>(X)&rarr;(q<sub>5</sub>,X,D)</code>, <code>q<sub>5</sub>(a)&rarr;(q<sub>6</sub>,X,D)</code>, <code>q<sub>6</sub>(a,Y)&rarr;(q<sub>6</sub>,mesmo,D)</code>, <code>q<sub>6</sub>(b)&rarr;(q<sub>7</sub>,Y,D)</code>, <code>q<sub>7</sub>(b,Z)&rarr;(q<sub>7</sub>,mesmo,D)</code>, <code>q<sub>7</sub>(c)&rarr;(q<sub>4</sub>,Z,E)</code>; (4) Checagem: <code>q<sub>5</sub>(Y)&rarr;(q<sub>8</sub>,Y,D)</code>, <code>q<sub>8</sub>(Y,Z)&rarr;(q<sub>8</sub>,mesmo,D)</code>, <code>q<sub>8</sub>(])&rarr;(q<sub>9</sub>,],P)</code>.</p>
+        <p><strong>Passo 3 (Invariante e Traço <code>[abc]</code>):</strong> Após 1 rodada, fita fica <code>[XYZ]</code>; em seguida <code>q<sub>5</sub></code> lê <code>Y &rarr; q<sub>8</sub></code> lê <code>Z, ] &rarr; q<sub>9</sub></code> (Aceita em 18 passos).</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">B2. ALL para Linguagem das Cópias L = {w#w | w &isin; {0, 1}*}</div>
+        <p><strong>Passo 1 (Tupla):</strong> <code>Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3a</sub>, q<sub>3b</sub>, q<sub>4a</sub>, q<sub>4b</sub>, q<sub>5</sub>, q<sub>6</sub>, q<sub>A</sub>, q<sub>R</sub>}</code>, <code>&Sigma; = {0, 1, #}</code>, <code>&Gamma; = {0, 1, #, X, Y, [, ]}</code>.</p>
+        <p><strong>Passo 2 (Lógica das Transições):</strong> <code>q<sub>0</sub></code> valida um único <code>#</code>; <code>q<sub>1</sub></code> volta a <code>[</code>; <code>q<sub>2</sub></code> pula <code>X</code>s e lê o próximo bit: se <code>0</code> marca <code>X</code> e vai a <code>q<sub>3a</sub></code> (carrega 0); se <code>1</code> marca <code>X</code> e vai a <code>q<sub>4a</sub></code> (carrega 1); se <code>#</code> vai a <code>q<sub>6</sub></code>. Estados <code>q<sub>3a</sub>/q<sub>4a</sub></code> cruzam <code>#</code> &rarr; <code>q<sub>3b</sub>/q<sub>4b</sub></code> pulam <code>Y</code>s e casam <code>0&rarr;Y</code> ou <code>1&rarr;Y</code>, voltando via <code>q<sub>5</sub></code>. Em <code>q<sub>6</sub></code>, lê <code>Y</code>s até <code>] &rarr; q<sub>A</sub></code>.</p>
+        <p><strong>Passo 3 (Traço <code>[10#10]</code>):</strong> <code>[10#10] &rarr; [X0#Y0] &rarr; [XX#YY] &rarr; q<sub>6</sub>(Y,Y,]) &rarr; q<sub>A</sub></code> (Aceita).</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">B3. ALL com Técnica de Trilhas para L = {aⁿbⁿ | n &ge; 1}</div>
+        <p><strong>Passo 1 (Ideia):</strong> Em vez de apagar <code>a</code> por <code>X</code>, expande-se <code>&Gamma;</code> com pares <code>(símbolo, marca)</code>: <code>&Gamma; = {[, ], (a,0), (a,1), (b,0), (b,1)}</code>.</p>
+        <p><strong>Passo 2 (Execução em <code>[aabb]</code>):</strong> Inicialmente <code>[(a,0)(a,0)(b,0)(b,0)]</code>. Rodada 1: <code>[(a,1)(a,0)(b,1)(b,0)]</code>. Rodada 2: <code>[(a,1)(a,1)(b,1)(b,1)]</code>. Checagem final confirma todos com marca <code>1</code> e aceita.</p>
+        <p><strong>Resposta Final:</strong> Mantém <code>m = n</code> células úteis preservando o símbolo original na 1ª trilha.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">B4. Limite de Configurações e Detecção de Loop em ALL</div>
+        <p><strong>Enunciado:</strong> Para um ALL com <code>|Q| = 8</code>, <code>|&Gamma;| = 6</code> e entrada de tamanho <code>n = 3</code> (<code>m = 3</code>), calcule o máximo de configurações <code>N</code>.</p>
+        <p><strong>Passo 1 (Fórmula):</strong> <code>N &le; |Q| &middot; (m + 2) &middot; |&Gamma;|<sup>m</sup></code>.</p>
+        <p><strong>Passo 2 (Substituição):</strong> <code>N &le; 8 &times; (3 + 2) &times; 6³ = 8 &times; 5 &times; 216 = 40 &times; 216 = 8.640</code>.</p>
+        <p><strong>Resposta Final:</strong> No máximo <code>8.640</code> configurações distintas; se uma computação ultrapassar <code>8.640</code> passos, obrigatoriamente repetiu configuração e está em loop infinito.</p>
+      </div>
+
+      <h2 id="bloco-chomsky">Parte C — Hierarquia de Chomsky (Classificação + Gramáticas)</h2>
+
+      <div class="box">
+        <div class="box-title">C1. Tipo 3 (Regular): L = {w &isin; {a, b}* | w contém "aa" como subpalavra}</div>
+        <p><strong>Passo 1 (Classificação):</strong> Tipo 3 (Regular), pois basta lembrar se o último símbolo lido foi <code>a</code>.</p>
+        <p><strong>Passo 2 (Gramática GLD):</strong> <code>G = ({S, A, F}, {a, b}, P, S)</code> com <code>P = { S &rarr; aA | bS, &nbsp; A &rarr; aF | bS, &nbsp; F &rarr; aF | bF | &varepsilon; }</code>.</p>
+        <p><strong>Passo 3 (Derivação de <code>baab</code>):</strong> <code>S &rArr; bS &rArr; baA &rArr; baaF &rArr; baabF &rArr; baab</code>.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">C2. Tipo 2 (Livre do Contexto): L = {aⁿbⁿ | n &ge; 0} e L' = {aⁿb²ⁿ | n &ge; 1}</div>
+        <p><strong>Passo 1 (Classificação):</strong> Tipo 2 (LLC). Não são Tipo 3 pelo Lema do Bombeamento de LR (tomando <code>aⁿbⁿ</code> ou <code>aⁿb²ⁿ</code>, o ciclo <code>v</code> em <code>|uv| &le; n</code> só contém <code>a</code>s, quebrando a proporção ao bombear).</p>
+        <p><strong>Passo 2 (GLCs):</strong> Para <code>L</code>: <code>G = ({S}, {a, b}, {S &rarr; aSb | &varepsilon;}, S)</code>. Para <code>L'</code>: <code>G' = ({S}, {a, b}, {S &rarr; aSbb | abb}, S)</code>.</p>
+        <p><strong>Passo 3 (Derivação de <code>aabbbb</code> em G'):</strong> <code>S &rArr; aSbb &rArr; a(abb)bb = aabbbb</code>.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">C3. Tipo 1 (Sensível ao Contexto): L = {aⁿbⁿcⁿ | n &ge; 1}</div>
+        <p><strong>Passo 1 (Classificação):</strong> Tipo 1 (LSC). Não é Tipo 2 pelo Lema do Bombeamento de LLC (<code>|vxy| &le; n</code> impede bombear <code>a</code>, <code>b</code> e <code>c</code> juntos), mas é reconhecida por ALL e gerada por GSC não-contráctil (<code>|&alpha;| &le; |&beta;|</code>).</p>
+        <p><strong>Passo 2 (GSC):</strong> <code>G = ({S, B, C}, {a, b, c}, P, S)</code> com <code>P = { S &rarr; aSBC | aBC, &nbsp; CB &rarr; BC, &nbsp; aB &rarr; ab, &nbsp; bB &rarr; bb, &nbsp; bC &rarr; bc, &nbsp; cC &rarr; cc }</code>.</p>
+        <p><strong>Passo 3 (Derivação de <code>aabbcc</code>):</strong> <code>S &rArr; aSBC &rArr; aaBCBC &rArr; aaBBCC &rArr; aabBCC &rArr; aabbCC &rArr; aabbcC &rArr; aabbcc</code>.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">C4. Comparativo de Fechamento e Decidibilidade (Tipo 3, 2, 1, Recursivas, Tipo 0)</div>
+        <p><strong>Passo 1 (Fechamentos):</strong> Tipo 3 e Recursivas são fechadas para União, Concatenação, Interseção e Complemento. Tipo 2 <strong>não</strong> é fechada para Interseção nem Complemento. Tipo 0 <strong>não</strong> é fechada para Complemento.</p>
+        <p><strong>Passo 2 (Inclusões próprias):</strong> <code>Tipo 3 &sub; Tipo 2 &sub; Tipo 1 &sub; Recursivas &sub; Tipo 0</code>.</p>
+        <p><strong>Passo 3 (Exemplo de separação Tipo 0 \ Recursivas):</strong> <code>L = {X<sub>i</sub> | X<sub>i</sub> é aceita por T<sub>i</sub>}</code> é Enumerável Recursivamente, mas não é Recursiva (Teorema 4.7 do livro).</p>
+      </div>
+
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 7: Modelo para Caderno
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById("copy-caderno").addEventListener("click", async () => {
+      const container = document.getElementById("caderno-texto");
+      const text = container.innerText.replace(/\n{3,}/g, "\n\n");
+      const status = document.getElementById("copy-status");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copiado para a área de transferência!";
+      } catch {
+        status.textContent = "Selecione o texto manualmente (Ctrl+A / Ctrl+C).";
+      }
+      setTimeout(() => (status.textContent = ""), 3500);
+    });
+  </script>
+</body>
+</html>

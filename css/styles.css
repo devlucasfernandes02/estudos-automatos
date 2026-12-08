@@ -524,3 +524,23 @@ details[open] summary {
     padding: 1.4rem 1.2rem;
   }
 }
+
+@media print {
+  .site-header,
+  .sidebar,
+  .no-print,
+  .site-footer {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+    padding: 0;
+  }
+  .content {
+    border: none;
+    padding: 0;
+  }
+  .box {
+    break-inside: avoid;
+  }
+}

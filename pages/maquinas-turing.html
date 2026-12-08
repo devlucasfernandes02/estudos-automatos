@@ -28,6 +28,7 @@
         <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
         <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
         <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+        <li><a href="caderno.html">7. Modelo p/ Caderno (Copiar)</a></li>
       </ul>
 
       <div class="sidebar-heading">Nesta Página</div>
@@ -38,6 +39,7 @@
         <li><a href="#all-akbkck">4. ALL para aᵏbᵏcᵏ (Tabela Completa)</a></li>
         <li><a href="#all-teoria">5. ALL: Cópias, Trilhas e Configurações</a></li>
         <li><a href="#comparacao">6. Comparação Direta: MT vs. ALL</a></li>
+        <li><a href="#exercicios-mt-all">7. Exercícios Abertos (MT &amp; ALL)</a></li>
       </ul>
     </aside>
 
@@ -292,6 +294,85 @@
             <tr><td><strong>Classe de Linguagens</strong></td><td>Tipo 0 (Enumeráveis Recursivamente)</td><td>Tipo 1 (Sensíveis ao Contexto)</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <h2 id="exercicios-mt-all">7. Exercícios Abertos — MT (Fita Finita) &amp; ALL (Passo a Passo)</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício MT1 — Transformador: Dobrar um Número Unário (1ⁿ &rarr; 1²ⁿ)</div>
+        <p>Construa a 7-upla <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, A, R)</code> e a tabela de <code>&delta;</code> de uma MT que recebe <code>1ⁿ</code> (<code>n &ge; 0</code>) e produz <code>1²ⁿ</code> na fita. Mostre o traço para <code>11</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Rascunhe a 7-upla, tabela δ e o traço de configurações para 11..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <div class="formula">
+            Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, A, R}, &nbsp; &Sigma; = {1}, &nbsp; &Gamma; = {1, X, □}
+          </div>
+          <p><strong>Estratégia:</strong> para cada <code>1</code> não marcado, marca com <code>X</code>, vai até o primeiro <code>□</code> à direita, grava dois <code>1</code>s? Melhor ainda: marca <code>1 &rarr; X</code>, vai ao fim e grava um <code>1</code>? Não, se gravar no fim mistura com os originais; então marque cada <code>1</code> original com <code>X</code>, grave um <code>Y</code> no fim (<code>q<sub>1</sub></code>), volte até o próximo <code>1</code> (<code>q<sub>2</sub></code>); ao acabar os <code>1</code>s, troque todos os <code>X</code> e <code>Y</code> por <code>1</code> (<code>q<sub>3</sub></code>)!</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>q</th><th>Lê</th><th>q'</th><th>Escreve</th><th>Move</th></tr></thead>
+              <tbody>
+                <tr><td>q<sub>0</sub></td><td>1 / Y / □</td><td>q<sub>1</sub> / q<sub>3</sub> / A</td><td>X / 1 / □</td><td>D / D / P</td></tr>
+                <tr><td>q<sub>1</sub></td><td>1, Y / □</td><td>q<sub>1</sub> / q<sub>2</sub></td><td>mesmo / Y</td><td>D / E</td></tr>
+                <tr><td>q<sub>2</sub></td><td>1, Y / X</td><td>q<sub>2</sub> / q<sub>0</sub></td><td>mesmo / X</td><td>E / D</td></tr>
+                <tr><td>q<sub>3</sub></td><td>Y / □</td><td>q<sub>3</sub> / A</td><td>1 / □</td><td>D / P</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>Nota:</em> no retorno, ao achar <code>X</code> volta para <code>q<sub>0</sub></code>; quando acabam os <code>1</code>s, em <code>q<sub>0</sub></code> encontra <code>Y</code>, converte todos <code>Y &rarr; 1</code> e precisa também converter os <code>X &rarr; 1</code> à esquerda antes de parar. Para simplificar na prova, troque <code>X &rarr; 1</code> durante a volta ou faça um estado <code>q<sub>4</sub></code> que volta até <code>□</code> convertendo <code>X &rarr; 1</code>.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício MT2 — Decisor: Palíndromos Binários sobre {0, 1}</div>
+        <p>Construa a 8-upla do livro <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, B, &copy;)</code> que decide <code>L = {w &isin; {0,1}* | w = w<sup>R</sup>}</code>. Trace a execução para <code>010</code> e <code>011</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Rascunhe a 8-upla, tabela δ e traço de 010 e 011..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <div class="formula">
+            &Sigma; = {0, 1}, &nbsp; Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>, q<sub>5</sub>, q<sub>f</sub>}, &nbsp; F = {q<sub>f</sub>}, &nbsp; V = &empty; (usa branco B para apagar pontas!)
+          </div>
+          <ul>
+            <li><code>q<sub>0</sub></code>: lê <code>&copy; &rarr; (q<sub>0</sub>, &copy;, D)</code>; se lê <code>B</code>, aceita em <code>q<sub>f</sub></code> (palavra vazia ou par); se lê <code>0</code>, apaga (<code>B</code>) e vai para <code>q<sub>1</sub></code>; se lê <code>1</code>, apaga (<code>B</code>) e vai para <code>q<sub>2</sub></code>.</li>
+            <li><code>q<sub>1</sub></code> (carrega 0): avança <code>0, 1</code> para a direita até <code>B</code>, recua (<code>E</code>) para <code>q<sub>3</sub></code>.</li>
+            <li><code>q<sub>3</sub></code>: se lê <code>B</code> (era símbolo único), vai para <code>q<sub>f</sub></code>; se lê <code>0</code>, apaga (<code>B</code>) e vai para <code>q<sub>5</sub></code>; se lê <code>1</code>, rejeita (indefinido).</li>
+            <li><code>q<sub>2</sub></code> e <code>q<sub>4</sub></code>: simétricos para <code>1</code>.</li>
+            <li><code>q<sub>5</sub></code>: volta <code>0, 1</code> para a esquerda até <code>B</code> (ou <code>&copy;</code>), avança <code>D</code> para <code>q<sub>0</sub></code>.</li>
+          </ul>
+          <p><strong>Traço <code>010</code>:</strong> apaga primeiro <code>0</code> &rarr; vai ao fim &rarr; confere último <code>0</code> e apaga (sobra <code>1</code>) &rarr; volta &rarr; em <code>q<sub>0</sub></code> lê <code>1</code>, apaga e em <code>q<sub>4</sub></code> lê <code>B &rarr; q<sub>f</sub></code> (<strong>Aceita</strong>).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício ALL1 — Decisor de Parênteses Balanceados Aninhados { (ⁿ )ⁿ | n &ge; 1 } em Fita Limitada</div>
+        <p>Construa a 7-upla <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>A</sub>, q<sub>R</sub>)</code> de um ALL com fronteiras <code>[</code> e <code>]</code> para <code>L = {(ⁿ)ⁿ | n &ge; 1}</code> e mostre o traço para <code>[(())]</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Rascunhe a 7-upla, tabela δ e traço de [(())]..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <div class="formula">
+            Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>, q<sub>5</sub>, q<sub>A</sub>, q<sub>R</sub>}, &nbsp; &Sigma; = {(, )}, &nbsp; &Gamma; = {(, ), X, Y, [, ]}
+          </div>
+          <ol>
+            <li><code>q<sub>0</sub>..q<sub>2</sub></code>: validam formato <code>(⁺)⁺</code> até <code>]</code> e voltam a <code>[</code> em <code>q<sub>3</sub></code>.</li>
+            <li><code>q<sub>3</sub></code>: pula <code>X</code>s; ao ler <code>(</code> marca <code>X</code> e vai a <code>q<sub>4</sub></code>; ao ler <code>Y</code> vai a <code>q<sub>5</sub></code>.</li>
+            <li><code>q<sub>4</sub></code>: pula <code>(</code> e <code>Y</code>; ao ler <code>)</code> marca <code>Y</code> e volta para <code>[</code> (ou até <code>X</code>).</li>
+            <li><code>q<sub>5</sub></code>: verifica que só há <code>Y</code>s até <code>] &rarr; q<sub>A</sub></code>.</li>
+          </ol>
+          <p><strong>Traço <code>[(())]</code>:</strong> valida <code>(⁺)⁺</code> &rarr; 1ª rodada <code>[X(Y)]</code> &rarr; 2ª rodada <code>[XXYY]</code> &rarr; <code>q<sub>5</sub></code> lê <code>Y, Y, ] &rarr; q<sub>A</sub></code>.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício ALL2 — Cálculo de Configurações Máximas e Ciclo em Fita Limitada</div>
+        <p>Dado um ALL com <code>|Q| = 6</code>, <code>&Gamma; = {a, b, X, [, ]}</code> e entrada de tamanho <code>n = 4</code> (com <code>m = n</code>): (a) Calcule o limite superior <code>N</code> de configurações possíveis; (b) Dê um exemplo concreto de transição que gere um ciclo infinito mesmo com fita limitada.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Calcule N e dê um exemplo de loop..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <ol>
+            <li><strong>Cálculo de N:</strong> <code>N &le; |Q| &middot; (m + 2) &middot; |&Gamma;|<sup>m</sup> = 6 &times; (4 + 2) &times; 5⁴ = 6 &times; 6 &times; 625 = 22.500</code> configurações possíveis.</li>
+            <li><strong>Exemplo de ciclo (Slide 14 de ALL):</strong> Na fita <code>[ab]</code>, se <code>&delta;(q<sub>1</sub>, a) = (q<sub>2</sub>, a, D)</code> e <code>&delta;(q<sub>2</sub>, b) = (q<sub>1</sub>, b, E)</code>, a configuração em <code>t = 0</code> é <code>(q<sub>1</sub>, 1, [ab])</code>, em <code>t = 1</code> é <code>(q<sub>2</sub>, 2, [ab])</code> e em <code>t = 2</code> volta exatamente para <code>(q<sub>1</sub>, 1, [ab])</code>, entrando em loop infinito.</li>
+          </ol>
+        </details>
       </div>
     </main>
   </div>
