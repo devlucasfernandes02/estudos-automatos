@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Hierarquia de Chomsky | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#diagrama">1. Inclusões Próprias</a></li>
+        <li><a href="#formulas-niveis">2. Fórmulas de Cada Nível (Livro)</a></li>
+        <li><a href="#comparativo">3. Quadro Comparativo Geral</a></li>
+        <li><a href="#como-provar">4. Como Classificar na Prova</a></li>
+        <li><a href="#fechamentos">5. Fechamentos e Cap. 5</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 1 &bull; Conteúdo de Prova (Livro.pdf Cap. 1, 2, 3, 4 e 5)</div>
+        <h1>Hierarquia de Chomsky</h1>
+        <p class="doc-lead">
+          Definições formais exatas de cada nível (gramáticas, restrições de produção e autômatos equivalentes),
+          teoremas de inclusão própria, propriedades de fechamento e roteiro para resolver questões de classificação na prova.
+        </p>
+      </header>
+
+      <h2 id="diagrama">1. Diagrama de Inclusões Próprias</h2>
+      <p>
+        Proposta por Noam Chomsky, classifica as linguagens formais em quatro tipos principais
+        (Fig. 1.1 e Fig. 5.1 do livro), além das <strong>Linguagens Recursivas</strong> (Fig. 4.6):
+      </p>
+      <div class="formula">
+        Tipo 3 (Regulares) &sub; Tipo 2 (Livres do Contexto) &sub; Tipo 1 (Sensíveis ao Contexto) &sub; Recursivas &sub; Tipo 0 (Enumeráveis Recursivamente)
+      </div>
+
+      <div class="figure">
+        <svg viewBox="0 0 680 310" width="620" height="280" role="img" aria-label="Diagrama da Hierarquia de Chomsky">
+          <rect x="10" y="10" width="660" height="290" rx="10" fill="#fafaf7" stroke="#1b365d" stroke-width="2"/>
+          <text x="340" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1b365d">Tipo 0: Linguagens Enumeráveis Recursivamente (Gramática Irrestrita / Máquina de Turing)</text>
+
+          <rect x="40" y="48" width="600" height="235" rx="9" fill="#eef2f7" stroke="#1b365d" stroke-width="1.5"/>
+          <text x="340" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#1b365d">Linguagens Recursivas (MT que sempre pára — Decidíveis)</text>
+
+          <rect x="75" y="88" width="530" height="178" rx="8" fill="#ffffff" stroke="#7f1d1d" stroke-width="1.5"/>
+          <text x="340" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#7f1d1d">Tipo 1: Sensíveis ao Contexto (GSC / ALL — MT com Fita Limitada)</text>
+
+          <rect x="115" y="128" width="450" height="122" rx="8" fill="#f0fdf4" stroke="#14532d" stroke-width="1.5"/>
+          <text x="340" y="152" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#14532d">Tipo 2: Livres do Contexto (GLC / Autômato com Pilha)</text>
+
+          <rect x="175" y="170" width="330" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+          <text x="340" y="197" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#92400e">Tipo 3: Regulares (GR / ER / Autômato Finito)</text>
+          <text x="340" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#78350f">Ex.: aⁿ, (a+b)*(aa+bb)</text>
+        </svg>
+        <div class="figcaption">Figura 1.1 — Hierarquia de Classes de Linguagens (Livro.pdf, Fig. 1.1, 4.6 e 5.1).</div>
+      </div>
+
+      <h2 id="formulas-niveis">2. Fórmulas Formais de Cada Nível (Livro-Texto)</h2>
+      <p>Definição base de qualquer Gramática (Def. 1.27): <code>G = (V, T, P, S)</code>, onde <code>V</code> = variáveis, <code>T</code> = terminais (<code>V &cap; T = &empty;</code>), <code>P</code> = produções <code>&alpha; &rarr; &beta;</code> (<code>&alpha; &isin; (V &cup; T)+</code>, <code>&beta; &isin; (V &cup; T)*</code>) e <code>S &isin; V</code> = variável inicial. Linguagem gerada: <code>L(G) = {w &isin; T* | S &rArr;+ w}</code>.</p>
+
+      <div class="box">
+        <div class="box-title">Tipo 3 — Linguagens Regulares (Cap. 2)</div>
+        <ul>
+          <li><strong>Gramática Regular (Def. 2.15–2.17):</strong> qualquer Gramática Linear:
+            <ul>
+              <li><em>GLD (Linear à Direita):</em> <code>A &rarr; wB</code> ou <code>A &rarr; w</code> (<code>A, B &isin; V</code>, <code>w &isin; T*</code>).</li>
+              <li><em>GLE (Linear à Esquerda):</em> <code>A &rarr; Bw</code> ou <code>A &rarr; w</code>.</li>
+              <li><em>Unitárias (GLUD / GLUE):</em> mesmas formas com <code>|w| &le; 1</code>. Todas são equivalentes (Teorema 2.16).</li>
+            </ul>
+          </li>
+          <li><strong>Reconhecedor:</strong> Autômato Finito <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F)</code> (AFD, AFN, AF&varepsilon; são equivalentes).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Tipo 2 — Linguagens Livres do Contexto (Cap. 3)</div>
+        <ul>
+          <li><strong>GLC (Def. 3.1):</strong> toda produção tem a forma <code>A &rarr; &alpha;</code>, com <code>A &isin; V</code> (uma única variável à esquerda) e <code>&alpha; &isin; (V &cup; T)*</code>.</li>
+          <li><strong>Reconhecedor:</strong> Autômato com Pilha Não-Determinístico <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V)</code>. (APD reconhece apenas a subclasse própria LLCD).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Tipo 1 — Linguagens Sensíveis ao Contexto (Seções 4.6 e 4.7)</div>
+        <ul>
+          <li><strong>GSC (Def. 4.10):</strong> toda produção <code>&alpha; &rarr; &beta;</code> satisfaz:
+            <code>&alpha; &isin; (V &cup; T)+</code>, <code>&beta; &isin; (V &cup; T)*</code> e <strong><code>|&alpha;| &le; |&beta;|</code></strong>
+            (não encolhe a forma sentencial), exceto eventualmente <code>S &rarr; &varepsilon;</code>, caso em que <code>S</code> não pode aparecer no lado direito de nenhuma produção.
+          </li>
+          <li><strong>Reconhecedor (Teorema 4.13):</strong> Máquina de Turing com Fita Limitada / ALL: <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, &copy;, &dagger;)</code>.</li>
+          <li><strong>Exemplo do Livro (Ex. 5, p. 146):</strong> <code>L = {ww | w &isin; {a, b}*}</code> é gerada por GSC e reconhecida por ALL (Fig. 4.8).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Subclasse de Tipo 0: Linguagens Recursivas (Seção 4.4.2)</div>
+        <ul>
+          <li><strong>Definição 4.4:</strong> existe uma Máquina de Turing <code>M</code> tal que <code>ACEITA(M) = L</code> e <code>REJEITA(M) = &Sigma;* - L</code> (isto é, <code>LOOP(M) = &empty;</code> — <strong>sempre pára</strong>).</li>
+          <li><strong>Teorema 4.6:</strong> <code>L</code> é Recursiva &hArr; <code>L</code> e <code>&Sigma;* - L</code> são Enumeráveis Recursivamente.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Tipo 0 — Linguagens Enumeráveis Recursivamente (Seções 4.4.1 e 4.5)</div>
+        <ul>
+          <li><strong>Gramática Irrestrita (Def. 4.8):</strong> qualquer gramática <code>G = (V, T, P, S)</code> sem restrições sobre <code>&alpha; &rarr; &beta;</code> (além de <code>&alpha; &isin; (V &cup; T)+</code>).</li>
+          <li><strong>Reconhecedor (Def. 4.2 &amp; Teorema 4.9):</strong> Máquina de Turing padrão <code>M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, B, &copy;)</code> (pode entrar em loop para <code>w &notin; L</code>).</li>
+        </ul>
+      </div>
+
+      <h2 id="comparativo">3. Quadro Comparativo Geral</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Classe</th>
+              <th>Restrição em P (&alpha; &rarr; &beta;)</th>
+              <th>Autômato Equivalente</th>
+              <th>Exemplos Clássicos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tipo 3</strong></td><td>Regulares</td><td><code>A &rarr; wB | w</code> (GLD) ou <code>A &rarr; Bw | w</code> (GLE)</td><td>Autômato Finito (AFD/AFN/AF&varepsilon;)</td><td><code>aⁿbᵐ</code>, <code>(a+b)*(aa+bb)</code></td></tr>
+            <tr><td><strong>Tipo 2</strong></td><td>Livres do Contexto</td><td><code>A &rarr; &alpha;</code> (<code>A &isin; V</code>)</td><td>Autômato com Pilha (APN)</td><td><code>aⁿbⁿ</code>, <code>ww<sup>R</sup></code>, parênteses</td></tr>
+            <tr><td><strong>Tipo 1</strong></td><td>Sensíveis ao Contexto</td><td><code>|&alpha;| &le; |&beta;|</code> (exceto <code>S &rarr; &varepsilon;</code>)</td><td>ALL (MT com Fita Limitada)</td><td><code>aⁿbⁿcⁿ</code>, <code>ww</code>, <code>wcw</code></td></tr>
+            <tr><td><strong>Recursivas</strong></td><td>Decidíveis</td><td><em>Via reconhecedor</em></td><td>MT que sempre pára (<code>LOOP=&empty;</code>)</td><td>Toda LSC; problemas decidíveis</td></tr>
+            <tr><td><strong>Tipo 0</strong></td><td>Enum. Recursivamente</td><td>Sem restrições</td><td>Máquina de Turing</td><td><code>{X<sub>i</sub> | X<sub>i</sub> aceita por T<sub>i</sub>}</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="como-provar">4. Roteiro para Classificar e Justificar na Prova</h2>
+      <ol>
+        <li><strong>É Tipo 3 (Regular)?</strong> Verifique se precisa de memória finita (ex.: paridade, sufixo fixo, <code>aⁿbᵐ</code> sem relação entre <code>n</code> e <code>m</code>). Se sim, exiba o AFD, ER ou GLD. Se não, aplique o <strong>Lema do Bombeamento de LR</strong> (Lema 2.20) tomando <code>w = aⁿbⁿ</code> (ou similar) para provar que <em>não</em> é Regular.</li>
+        <li><strong>É Tipo 2 (Livre do Contexto)?</strong> Verifique se uma única pilha basta (casamento aninhado/espelhado como <code>aⁿbⁿ</code> ou <code>ww<sup>R</sup></code>). Se sim, exiba a GLC ou o AP. Se exigir <strong>3 contagens simultâneas</strong> (<code>aⁿbⁿcⁿ</code>) ou <strong>cópia na mesma ordem</strong> (<code>ww</code>), <em>não</em> é LLC (justificável pelo Lema do Bombeamento de LLC, Lema 3.20).</li>
+        <li><strong>É Tipo 1 (Sensível ao Contexto)?</strong> Se puder ser gerada por gramática não-contráctil (<code>|&alpha;| &le; |&beta;|</code>) ou reconhecida em espaço limitado linearmente ao tamanho da entrada (ALL), é Tipo 1!</li>
+        <li><strong>É Tipo 0 (ou Recursiva)?</strong> Toda Tipo 1 é Recursiva e Tipo 0; problemas de decisão que sempre param estão em Recursivas; linguagens indecidíveis como <code>{X<sub>i</sub> | X<sub>i</sub> aceita por T<sub>i</sub>}</code> são Tipo 0 mas não Recursivas.</li>
+      </ol>
+
+      <h2 id="fechamentos">5. Fechamentos e Conclusões do Capítulo 5</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Classe</th><th>União</th><th>Concatenação</th><th>Interseção</th><th>Complemento</th></tr></thead>
+          <tbody>
+            <tr><td>Tipo 3 (Regulares)</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><td>Tipo 2 (LLC)</td><td>Sim</td><td>Sim</td><td><strong>Não</strong></td><td><strong>Não</strong></td></tr>
+            <tr><td>Recursivas</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><td>Tipo 0 (Enum. Rec.)</td><td>Sim</td><td>Sim</td><td>Sim</td><td><strong>Não</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Cap. 5 — Além da Hierarquia:</strong> em compiladores, a análise léxica usa Tipo 3 (AFD) e a sintática usa Tipo 2 (LLCD/APD).
+        Problemas dependentes de contexto (declaração antes do uso, tipos) vão para a análise semântica.
+        Para linguagens não-lineares (2D/3D, sistemas concorrentes), o livro introduz <strong>Gramáticas de Grafos</strong> (exemplo do jogo <em>PacMan</em>).
+      </p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 1: Hierarquia de Chomsky
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

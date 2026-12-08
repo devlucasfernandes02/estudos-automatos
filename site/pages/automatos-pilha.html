@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Autômatos com Pilha | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Livro-Texto (P. Blauth Menezes) &amp; Slides de Aula</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. Máquinas de Turing &amp; ALL</a></li>
+        <li><a href="quiz.html">6. Exercícios &amp; Flashcards</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#definicao">1. Definição Formal</a></li>
+        <li><a href="#apd-apn">2. APD vs. APN e Número de Pilhas</a></li>
+        <li><a href="#slides">3. Os 4 Exemplos dos Slides</a></li>
+        <li><a href="#equivalencia">4. Equivalência GLC &harr; AP</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 4 &bull; automatos_com_pilha.pdf + Livro.pdf (Seção 3.7)</div>
+        <h1>Autômatos com Pilha (AP)</h1>
+        <p class="doc-lead">
+          Definição formal, diferença entre determinismo e não-determinismo, todos os 4 diagramas dos slides
+          e a relação com Gramáticas Livres do Contexto.
+        </p>
+      </header>
+
+      <h2 id="definicao">1. Definição Formal (Slide 3 &amp; Livro Def. 3.14)</h2>
+      <div class="box">
+        <div class="box-title">Definição Formal do Autômato com Pilha</div>
+        <div class="formula">
+          Slides: AP = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, F) &nbsp;|&nbsp;
+          &delta;: Q &times; (&Sigma; &cup; {&varepsilon;}) &times; (&Gamma; &cup; {&varepsilon;}) &rarr; P(Q &times; (&Gamma; &cup; {&varepsilon;}))<br />
+          Livro: M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V) &nbsp;|&nbsp;
+          &delta;: Q &times; (&Sigma; &cup; {&varepsilon;, ?}) &times; (V &cup; {&varepsilon;, ?}) &rarr; 2<sup>Q &times; V*</sup>
+        </div>
+        <ul>
+          <li><strong>Notação nos slides:</strong> <code>entrada, desempilha &rarr; empilha</code> (ou <code>;</code> no lugar de <code>&rarr;</code>).</li>
+          <li><strong>Marcador de fundo de pilha (<code>$</code>):</strong> empilhado na transição inicial <code>&varepsilon;, &varepsilon; &rarr; $</code> e desempilhado ao final para ir a um estado de aceitação.</li>
+          <li><strong>Critérios equivalentes de aceitação:</strong> por <em>estados finais</em> (adotado nos slides e no livro) ou por <em>pilha vazia</em>.</li>
+        </ul>
+      </div>
+
+      <h2 id="apd-apn">2. APD vs. APN e Número de Pilhas (Livro Seção 3.7.3)</h2>
+      <div class="box atencao">
+        <div class="box-title">Diferença Crucial em Relação aos Autômatos Finitos</div>
+        <p style="margin-bottom:0">
+          Nos Autômatos com Pilha, o <strong>não-determinismo aumenta o poder computacional</strong>!
+          Um <strong>APD (Determinístico)</strong> reconhece apenas a subclasse própria das <strong>LLCD</strong>,
+          enquanto o <strong>APN (Não-Determinístico)</strong> reconhece toda a classe das <strong>LLC (Tipo 2)</strong>.
+        </p>
+      </div>
+      <ul>
+        <li><strong>AP sem usar a pilha:</strong> equivale ao Autômato Finito (Linguagens Regulares).</li>
+        <li><strong>AP com 1 estado (por pilha vazia) ou 3 estados (por estados finais):</strong> já reconhece qualquer LLC (Corolário 3.16 — estados não aumentam o poder do AP).</li>
+        <li><strong>Autômato com Duas Pilhas (A2P) e n Pilhas (AnP, n &gt; 2):</strong> equivalem à <strong>Máquina de Turing</strong>!</li>
+      </ul>
+
+      <h2 id="slides">3. Os 4 Autômatos dos Slides (<code>automatos_com_pilha.pdf</code>)</h2>
+
+      <h3>3.1 Linguagem {0ⁿ1ⁿ | n &ge; 0} (Slide 2)</h3>
+      <div class="figure">
+        <svg viewBox="0 0 600 135" width="560" height="125" role="img" aria-label="AP para 0^n 1^n">
+          <defs>
+            <marker id="arr-ap1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#1b365d"/>
+            </marker>
+          </defs>
+          <line x1="15" y1="80" x2="48" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-ap1)"/>
+          <circle cx="75" cy="80" r="22" fill="#f0fdf4" stroke="#14532d" stroke-width="2"/>
+          <circle cx="75" cy="80" r="17" fill="none" stroke="#14532d" stroke-width="1.4"/>
+          <text x="75" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₁</text>
+
+          <line x1="97" y1="80" x2="205" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-ap1)"/>
+          <text x="151" y="70" text-anchor="middle" font-family="Consolas,monospace" font-size="12">ε, ε → $</text>
+
+          <circle cx="232" cy="80" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="232" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₂</text>
+          <path d="M 220,61 C 212,26 252,26 244,61" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-ap1)"/>
+          <text x="232" y="23" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0, ε → 0</text>
+
+          <line x1="254" y1="80" x2="365" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-ap1)"/>
+          <text x="310" y="70" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1, 0 → ε</text>
+
+          <circle cx="392" cy="80" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="392" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₃</text>
+          <path d="M 380,61 C 372,26 412,26 404,61" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-ap1)"/>
+          <text x="392" y="23" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1, 0 → ε</text>
+
+          <line x1="414" y1="80" x2="520" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-ap1)"/>
+          <text x="467" y="70" text-anchor="middle" font-family="Consolas,monospace" font-size="12">ε, $ → ε</text>
+
+          <circle cx="547" cy="80" r="22" fill="#f0fdf4" stroke="#14532d" stroke-width="2"/>
+          <circle cx="547" cy="80" r="17" fill="none" stroke="#14532d" stroke-width="1.4"/>
+          <text x="547" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">q₄</text>
+        </svg>
+        <div class="figcaption">Slide 2 — AP para {0ⁿ1ⁿ | n ≥ 0}.</div>
+      </div>
+
+      <h3>3.2 Palíndromos Pares L = {wwᴿ | w &isin; {0, 1}*} (Slide 4)</h3>
+      <p>
+        Em <code>q₂</code>, empilha cada <code>0</code> ou <code>1</code> (<code>0, &varepsilon; &rarr; 0</code>; <code>1, &varepsilon; &rarr; 1</code>).
+        A transição não-determinística vazia <code>(&varepsilon;, &varepsilon; &rarr; &varepsilon;)</code> leva a <code>q₃</code>,
+        que desempilha casando (<code>0, 0 &rarr; &varepsilon;</code>; <code>1, 1 &rarr; &varepsilon;</code>) até encontrar <code>$</code> e aceitar em <code>q₄</code>.
+      </p>
+
+      <h3>3.3 União {w &isin; {a, b}* | w = aⁿbⁿ ou bⁿaⁿ, n &ge; 1} (Slides 5–6)</h3>
+      <p>
+        Um estado inicial <code>q₈</code> ramifica via duas transições <code>(&varepsilon;, &varepsilon;; &varepsilon;)</code>:
+        o ramo superior (<code>q₀ &rarr; q₁ &rarr; q₂ &rarr; q₃</code>) empilha <code>a</code>s e desempilha com <code>b</code>s;
+        o ramo inferior (<code>q₄ &rarr; q₅ &rarr; q₆ &rarr; q₇</code>) empilha <code>b</code>s e desempilha com <code>a</code>s.
+      </p>
+
+      <h3>3.4 Mesma quantidade de a's e b's (Slide 7)</h3>
+      <p>
+        <code>q₀ &xrightarrow{&varepsilon;,&varepsilon;;$} q₁</code>. Em <code>q₁</code>, se lê símbolo oposto ao topo (<code>b,a;&varepsilon;</code> ou <code>a,b;&varepsilon;</code>), cancela o par;
+        se lê símbolo igual ao topo ou <code>$</code>, usa estados auxiliares <code>q₂</code> (para <code>a</code>) e <code>q₄</code> (para <code>b</code>)
+        para preservar o topo e empilhar o novo símbolo na volta. Quando sobra <code>$</code>, vai para <code>q₃</code> (final).
+      </p>
+
+      <h2 id="equivalencia">4. Equivalência GLC &harr; Autômato com Pilha (Livro 3.7.2)</h2>
+      <ul>
+        <li><strong>Teorema 3.15 (GLC &rarr; AP):</strong> converte a gramática para a <strong>Forma Normal de Greibach</strong> (<code>A &rarr; a&alpha;</code>). O AP com 3 estados simula a derivação mais à esquerda: lê <code>a</code> da fita, desempilha <code>A</code> e empilha <code>&alpha;</code>.</li>
+        <li><strong>Teorema 3.18 (AP &rarr; GLC):</strong> toda linguagem aceita por um AP é Livre do Contexto.</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 4: Autômatos com Pilha
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

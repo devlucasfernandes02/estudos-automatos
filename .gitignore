@@ -1,0 +1,7 @@
+# Ignorar PDFs originais (evita subir livro com direitos autorais em repositório público)
+*.pdf
+
+# Arquivos do sistema e temporários
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. MT (Fita Finita) &amp; ALL | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#mt-base">1. MT: Definição Formal (Livro + Slides)</a></li>
+        <li><a href="#mt-fita-finita">2. MT Fita Finita / Aplicações (Slides)</a></li>
+        <li><a href="#all-definicao">3. ALL: Definição Formal (Slides + Livro)</a></li>
+        <li><a href="#all-akbkck">4. ALL para aᵏbᵏcᵏ (Tabela Completa)</a></li>
+        <li><a href="#all-teoria">5. ALL: Cópias, Trilhas e Configurações</a></li>
+        <li><a href="#comparacao">6. Comparação Direta: MT vs. ALL</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 5 &bull; Conteúdo de Prova (Livro Seções 4.1, 4.4, 4.7 + Slides ALL e MT Fita Finita)</div>
+        <h1>Máquina de Turing (Fita Finita) &amp; Autômato Linearmente Limitado (ALL)</h1>
+        <p class="doc-lead">
+          Todo o conteúdo detalhado que cai na prova: definições formais completas (7-upla dos slides e 8-upla do livro),
+          configurações, condições de parada, aplicações resolvidas passo a passo, tabela completa do ALL para
+          <code>aᵏbᵏcᵏ</code>, técnica de trilhas e limite de configurações.
+        </p>
+      </header>
+
+      <h2 id="mt-base">1. Máquina de Turing — Base Formal (Livro 4.1 &amp; Slides)</h2>
+      <p>
+        Proposta por Alan Turing em 1936 como formalização de algoritmo / procedimento efetivo.
+        Na prova, você pode encontrar a notação do <strong>Livro (8-upla)</strong> ou a dos <strong>Slides (7-upla)</strong>.
+        Ambas são equivalentes; conheça exatamente o significado de cada componente:
+      </p>
+
+      <div class="box">
+        <div class="box-title">Definição 4.1 do Livro (8-upla)</div>
+        <div class="formula">
+          M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, B, &copy;)<br />
+          &delta;: Q &times; (&Sigma; &cup; V &cup; {B, &copy;}) &rarr; Q &times; (&Sigma; &cup; V &cup; {B, &copy;}) &times; {E, D} &nbsp;(função parcial)
+        </div>
+        <ul>
+          <li><code>&Sigma;</code>: alfabeto de símbolos de entrada.</li>
+          <li><code>Q</code>: conjunto finito de estados da unidade de controle.</li>
+          <li><code>&delta;</code>: função programa (transição). Dado <code>(estado_atual, símbolo_lido)</code>, define <code>(novo_estado, símbolo_gravado, movimento)</code>.</li>
+          <li><code>q<sub>0</sub> &isin; Q</code>: estado inicial.</li>
+          <li><code>F &sube; Q</code>: conjunto de estados finais (aceitação).</li>
+          <li><code>V</code>: alfabeto auxiliar (símbolos de marcação, pode ser vazio).</li>
+          <li><code>B</code>: símbolo especial <em>branco</em> (preenche células não ocupadas pela entrada).</li>
+          <li><code>&copy;</code>: marcador de início da fita (ocorre uma única vez, na célula mais à esquerda).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Definição dos Slides (<code>Maquina de turing com fita finita.pdf</code> — 7-upla)</div>
+        <div class="formula">
+          M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, A, R)<br />
+          &delta;(q, a) = (p, b, d), &nbsp; onde d &isin; {E, D, P}
+        </div>
+        <ul>
+          <li><code>Q</code>: conjunto finito de estados; <code>q<sub>0</sub> &isin; Q</code>: estado inicial.</li>
+          <li><code>&Sigma;</code>: alfabeto de entrada (<code>□ &notin; &Sigma;</code>).</li>
+          <li><code>&Gamma;</code>: alfabeto da fita, contendo <code>&Sigma;</code>, o branco <code>□</code> e marcadores auxiliares.</li>
+          <li><code>A</code> e <code>R</code>: estados de parada — <strong>Aceitação/conclusão</strong> e <strong>Rejeição</strong> (sem transições de saída).</li>
+          <li><strong>Direções:</strong> <code>E</code> (Esquerda: <code>h' = h - 1</code>), <code>D</code> (Direita: <code>h' = h + 1</code>), <code>P</code> (Permanece: <code>h' = h</code>).</li>
+          <li><strong>Configuração no instante t:</strong> <code>C<sub>t</sub> = (q<sub>t</sub>, h<sub>t</sub>, T<sub>t</sub>)</code> (estado, posição do cabeçote, conteúdo da fita).</li>
+          <li><strong>Regra padrão (omissão):</strong> qualquer par <code>(estado, símbolo)</code> omitido na tabela vai para <code>R</code>, mantém o símbolo e permanece em <code>P</code>.</li>
+        </ul>
+      </div>
+
+      <p><strong>Condições de Parada (Livro p. 134-135):</strong></p>
+      <ul>
+        <li><strong>ACEITA(M):</strong> máquina assume um estado final <code>q &isin; F</code> (ou <code>A</code>) e pára.</li>
+        <li><strong>REJEITA(M):</strong> <code>&delta;</code> é indefinida para <code>(estado, símbolo)</code> (ou vai para <code>R</code>), OU tenta mover à esquerda (<code>E</code>) estando na célula mais à esquerda (<code>&copy;</code>).</li>
+        <li><strong>LOOP(M):</strong> permanece processando indefinidamente. Os três conjuntos são disjuntos e particionam <code>&Sigma;*</code>.</li>
+      </ul>
+
+      <h2 id="mt-fita-finita">2. MT (Fita Finita / Entrada Finita) — Aplicações dos Slides + Livro</h2>
+      <div class="box atencao">
+        <div class="box-title">Atenção: Entrada Finita &ne; Fita Finita (Slides 1–5)</div>
+        <p style="margin-bottom:0">
+          Nos slides <code>Maquina de turing com fita finita.pdf</code>, a fita é <strong>infinita bilateral</strong> (posições inteiras <code>..., -2, -1, 0, 1, 2, ...</code>),
+          mas a <strong>entrada é sempre finita</strong> (inicia em <code>h = 0</code>, cercada por infinitos <code>□</code>).
+          Em qualquer computação finita, a máquina visita apenas uma porção finita da fita, mas pode expandir além da entrada original (ex.: usar a célula <code>-1</code>).
+          <em>Nota:</em> <code>□</code> é um símbolo do alfabeto da fita; <code>&varepsilon;</code> é a palavra vazia (entrada de comprimento 0, onde <code>h = 0</code> já lê <code>□</code>).
+        </p>
+      </div>
+
+      <h3>2.1 Dois Contratos de MT nos Slides</h3>
+      <ul>
+        <li><strong>Transformador (Computador de Função):</strong> o resultado é o conteúdo da fita ao entrar em <code>A</code> (ex.: <code>101 &rarr; 010</code>).</li>
+        <li><strong>Decisor:</strong> pára sempre em <code>A</code> ou <code>R</code> para toda entrada do domínio (<code>LOOP(M) = &empty;</code>).</li>
+      </ul>
+
+      <h3>2.2 Aplicação 1: Complementar Todos os Bits (Transformador)</h3>
+      <p><code>&Sigma; = {0, 1}</code>, <code>&Gamma; = {0, 1, □}</code>, <code>Q = {C, A, R}</code>, <code>q<sub>0</sub> = C</code>. Custo: <strong><code>n + 1</code> passos</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>q</th><th>Lê</th><th>q'</th><th>Escreve</th><th>Move</th><th>Traço para <code>101</code> (4 passos)</th></tr></thead>
+          <tbody>
+            <tr><td>C</td><td>0</td><td>C</td><td>1</td><td>D</td><td rowspan="3"><code>t=0: (C, 0, 101)</code><br/><code>t=1: (C, 1, 001)</code><br/><code>t=2: (C, 2, 011)</code><br/><code>t=3: (C, 3, 010□)</code><br/><code>t=4: (A, 3, 010□)</code> &rarr; <code>010</code></td></tr>
+            <tr><td>C</td><td>1</td><td>C</td><td>0</td><td>D</td></tr>
+            <tr><td>C</td><td>□</td><td>A</td><td>□</td><td>P</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.3 Aplicação 2: Sucessor Unário — f(1ⁿ) = 1ⁿ⁺¹</h3>
+      <p><code>&Sigma; = {1}</code>, <code>&Gamma; = {1, □}</code>, <code>Q = {U, A, R}</code>, <code>q<sub>0</sub> = U</code>. Custo: <strong><code>n + 1</code> passos</strong>. Para <code>&varepsilon;</code>, faz apenas <code>&delta;(U, □) = (A, 1, P)</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>q</th><th>Lê</th><th>q'</th><th>Escreve</th><th>Move</th></tr></thead>
+          <tbody>
+            <tr><td>U</td><td>1</td><td>U</td><td>1</td><td>D</td></tr>
+            <tr><td>U</td><td>□</td><td>A</td><td>1</td><td>P</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.4 Aplicação 3: Soma Unária — 1ᵐ#1ⁿ &rarr; 1ᵐ⁺ⁿ</h3>
+      <p><code>&Sigma; = {1, #}</code>, <code>&Gamma; = {1, #, □}</code>, <code>Q = {L, S, F, A, R}</code>, <code>q<sub>0</sub> = L</code>. Custo para entradas válidas: <strong><code>m + n + 3</code> passos</strong>.</p>
+      <div class="figure">
+        <svg viewBox="0 0 640 135" width="600" height="125" role="img" aria-label="MT Soma Unária">
+          <defs>
+            <marker id="arr-mt" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#1b365d"/>
+            </marker>
+          </defs>
+          <line x1="15" y1="75" x2="48" y2="75" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-mt)"/>
+          <circle cx="75" cy="75" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="75" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">L</text>
+          <path d="M 63,56 C 55,25 95,25 87,56" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-mt)"/>
+          <text x="75" y="24" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1/1, D</text>
+
+          <line x1="97" y1="75" x2="218" y2="75" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-mt)"/>
+          <text x="158" y="66" text-anchor="middle" font-family="Consolas,monospace" font-size="12">#/1, D</text>
+
+          <circle cx="245" cy="75" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="245" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">S</text>
+          <path d="M 233,56 C 225,25 265,25 257,56" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-mt)"/>
+          <text x="245" y="24" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1/1, D</text>
+
+          <line x1="267" y1="75" x2="388" y2="75" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-mt)"/>
+          <text x="328" y="66" text-anchor="middle" font-family="Consolas,monospace" font-size="12">□/□, E</text>
+
+          <circle cx="415" cy="75" r="22" fill="#eef2f7" stroke="#1b365d" stroke-width="2"/>
+          <text x="415" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">F</text>
+
+          <line x1="437" y1="75" x2="555" y2="75" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-mt)"/>
+          <text x="496" y="66" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1/□, P</text>
+
+          <circle cx="582" cy="75" r="22" fill="#f0fdf4" stroke="#14532d" stroke-width="2"/>
+          <circle cx="582" cy="75" r="17" fill="none" stroke="#14532d" stroke-width="1.5"/>
+          <text x="582" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14">A</text>
+        </svg>
+        <div class="figcaption">MT para Soma Unária: casos-limite <code># &rarr; &varepsilon;</code>, <code>#11 &rarr; 11</code>, <code>11# &rarr; 11</code>; malformadas <code>11</code> e <code>1##1</code> vão para <code>R</code>.</div>
+      </div>
+
+      <h3>2.5 Aplicação 4: Sucessor Binário — T(n, k) = n + k + 2 passos</h3>
+      <p>
+        <code>&Sigma; = {0, 1}</code>, <code>&Gamma; = {0, 1, □}</code>, <code>Q = {V, C, A, R}</code>, <code>q<sub>0</sub> = V</code>.
+        Onde <code>n</code> é o tamanho da entrada e <code>k</code> a quantidade de <code>1</code>s finais consecutivos.
+        Exemplo: <code>1011</code> (<code>n=4, k=2</code>) &rarr; <code>4 + 2 + 2 = 8</code> passos &rarr; <code>1100</code>.
+        Para <code>111 &rarr; 1000</code>, o cabeçote escreve <code>1</code> na célula <code>-1</code>!
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>q</th><th>Lê</th><th>q'</th><th>Escreve</th><th>Move</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td>V</td><td>0 / 1</td><td>V</td><td>0 / 1</td><td>D</td><td>Varre até o fim da palavra</td></tr>
+            <tr><td>V</td><td>□</td><td>C</td><td>□</td><td>E</td><td>Volta ao bit menos significativo</td></tr>
+            <tr><td>C</td><td>1</td><td>C</td><td>0</td><td>E</td><td>Propaga carry (1+1 = 0, vai 1)</td></tr>
+            <tr><td>C</td><td>0</td><td>A</td><td>1</td><td>P</td><td>Absorve carry e aceita</td></tr>
+            <tr><td>C</td><td>□</td><td>A</td><td>1</td><td>P</td><td>Overflow à esquerda na célula -1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.6 Exemplo 1 do Livro (p. 136-137): Decisor M<sub>1</sub> para {aⁿbⁿ | n &ge; 0}</h3>
+      <p>
+        <code>M<sub>1</sub> = ({a, b}, {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>}, &delta;<sub>1</sub>, q<sub>0</sub>, {q<sub>4</sub>}, {A, B}, B, &copy;)</code>.
+        Marca <code>a &rarr; A</code>, procura <code>b &rarr; B</code>, volta até <code>A</code> e repete. Aceita em <code>q<sub>4</sub></code> com <code>LOOP(M<sub>1</sub>) = &empty;</code>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>&delta;<sub>1</sub></th><th>&copy;</th><th>a</th><th>b</th><th>A</th><th>B</th><th>branco (B)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>q<sub>0</sub></strong></td><td>(q<sub>0</sub>, &copy;, D)</td><td>(q<sub>1</sub>, A, D)</td><td>—</td><td>—</td><td>(q<sub>3</sub>, B, D)</td><td>(q<sub>4</sub>, B, D)</td></tr>
+            <tr><td><strong>q<sub>1</sub></strong></td><td>—</td><td>(q<sub>1</sub>, a, D)</td><td>(q<sub>2</sub>, B, E)</td><td>—</td><td>(q<sub>1</sub>, B, D)</td><td>—</td></tr>
+            <tr><td><strong>q<sub>2</sub></strong></td><td>—</td><td>(q<sub>2</sub>, a, E)</td><td>—</td><td>(q<sub>0</sub>, A, D)</td><td>(q<sub>2</sub>, B, E)</td><td>—</td></tr>
+            <tr><td><strong>q<sub>3</sub></strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>(q<sub>3</sub>, B, D)</td><td>(q<sub>4</sub>, B, D)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="all-definicao">3. Autômato Linearmente Limitado — ALL (Slides + Livro 4.7)</h2>
+      <p>
+        Um <strong>ALL</strong> (ou <em>Máquina de Turing com Fita Limitada</em>) é uma MT cuja fita regravável tem
+        comprimento <strong>limitado linearmente ao tamanho da entrada</strong>: <code>m &le; c &middot; n</code> (nos slides <code>c = 1</code>, logo <code>m = n</code>).
+        A palavra é cercada por dois delimitadores protegidos: <code>[</code> (posição 0) e <code>]</code> (posição <code>m+1</code>),
+        ou <code>&copy;</code> e <code>&dagger;</code> na notação do livro.
+      </p>
+
+      <div class="box">
+        <div class="box-title">Definição Formal do ALL (Slides 7-upla &amp; Livro Def. 4.12 8-upla)</div>
+        <div class="formula">
+          Slides: M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>aceita</sub>, q<sub>rejeita</sub>), &nbsp; &delta;(q, s) = (r, t, d), &nbsp; d &isin; {E, D, P}<br />
+          Livro: M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, &copy;, &dagger;), &nbsp; &delta;: Q &times; (&Sigma; &cup; V &cup; {&copy;, &dagger;}) &rarr; 2<sup>Q &times; (&Sigma; &cup; V &cup; {&copy;, &dagger;}) &times; {E, D}</sup>
+        </div>
+        <ul>
+          <li><strong>Fronteiras fixas:</strong> <code>[</code> e <code>]</code> (ou <code>&copy;</code> e <code>&dagger;</code>) não contam como células úteis, não podem ser sobrescritas nem ultrapassadas.</li>
+          <li><strong>Configuração:</strong> <code>C = (q, i, t)</code>, onde <code>0 &le; i &le; m+1</code> (ex.: <code>C = (q<sub>6</sub>, 2, [Xabbcc])</code>).</li>
+          <li><strong>Não-determinismo:</strong> incluído na definição formal do livro porque é <strong>problema em aberto</strong> se ALL determinístico equivale a ALL não-determinístico (<code>LBA vs. DLBA</code>). Basta <strong>um</strong> caminho finito até <code>q<sub>aceita</sub></code> para aceitar.</li>
+          <li><strong>Teorema 4.13 (Livro):</strong> <code>L</code> é uma <strong>Linguagem Sensível ao Contexto (Tipo 1)</strong> se, e somente se, <code>L</code> é reconhecida por um ALL.</li>
+        </ul>
+      </div>
+
+      <h2 id="all-akbkck">4. Exemplo Completo dos Slides: ALL para L<sub>1</sub> = {a<sup>k</sup>b<sup>k</sup>c<sup>k</sup> : k &ge; 1}</h2>
+      <p>
+        <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>9</sub>, q<sub>10</sub>)</code> com
+        <code>Q = {q<sub>0</sub>..q<sub>10</sub>}</code>, <code>&Sigma; = {a, b, c}</code>, <code>&Gamma; = {a, b, c, X, Y, Z, [, ]}</code>.
+        (Combinações omitidas vão para <code>q<sub>10</sub></code> preservando o símbolo e permanecendo em <code>P</code>.)
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Estado</th><th>Lê</th><th>Escreve</th><th>Move</th><th>Próx.</th><th>Responsabilidade na Máquina</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>q<sub>0</sub></td><td>a</td><td>a</td><td>D</td><td>q<sub>1</sub></td><td>Exige pelo menos um <code>a</code> no início</td></tr>
+            <tr><td>q<sub>1</sub></td><td>a / b</td><td>a / b</td><td>D</td><td>q<sub>1</sub> / q<sub>2</sub></td><td>Lê <code>a⁺</code> e passa para bloco de <code>b</code></td></tr>
+            <tr><td>q<sub>2</sub></td><td>b / c</td><td>b / c</td><td>D</td><td>q<sub>2</sub> / q<sub>3</sub></td><td>Lê <code>b⁺</code> e passa para bloco de <code>c</code></td></tr>
+            <tr><td>q<sub>3</sub></td><td>c / ]</td><td>c / ]</td><td>D / E</td><td>q<sub>3</sub> / q<sub>4</sub></td><td>Lê <code>c⁺</code> até <code>]</code>; confirma ordem <code>a⁺b⁺c⁺</code></td></tr>
+            <tr><td>q<sub>4</sub></td><td>a,b,c,X,Y,Z / [</td><td>mesmo / [</td><td>E / D</td><td>q<sub>4</sub> / q<sub>5</sub></td><td>Retorna à fronteira esquerda <code>[</code></td></tr>
+            <tr><td>q<sub>5</sub></td><td>X / a / Y</td><td>X / X / Y</td><td>D</td><td>q<sub>5</sub> / q<sub>6</sub> / q<sub>8</sub></td><td>Pula <code>X</code>s; marca <code>a &rarr; X</code>; se ler <code>Y</code>, acabou <code>a</code></td></tr>
+            <tr><td>q<sub>6</sub></td><td>a,Y / b</td><td>mesmo / Y</td><td>D</td><td>q<sub>6</sub> / q<sub>7</sub></td><td>Avança até o primeiro <code>b</code> livre e marca <code>Y</code></td></tr>
+            <tr><td>q<sub>7</sub></td><td>b,Z / c</td><td>mesmo / Z</td><td>D / E</td><td>q<sub>7</sub> / q<sub>4</sub></td><td>Avança até o primeiro <code>c</code> livre, marca <code>Z</code> e volta</td></tr>
+            <tr><td>q<sub>8</sub></td><td>Y,Z / ]</td><td>mesmo / ]</td><td>D / P</td><td>q<sub>8</sub> / q<sub>9</sub></td><td>Verifica que só restam <code>Y</code> e <code>Z</code> até <code>]</code> &rarr; Aceita</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Invariante de laço:</strong> após <code>r</code> rodadas bem-sucedidas, há exatamente <code>r</code> marcas <code>X</code>, <code>r</code> marcas <code>Y</code> e <code>r</code> marcas <code>Z</code>.</li>
+        <li><strong>Complexidade:</strong> espaço <code>O(n)</code> e tempo <code>O(n²)</code> (<code>abc</code>: 18 passos; <code>aabbcc</code>: 43; <code>aaabbbccc</code>: 78; <code>aaaabbbbcccc</code>: 123).</li>
+      </ul>
+
+      <h2 id="all-teoria">5. ALL: Cópias, Trilhas e Limite de Configurações</h2>
+      <ul>
+        <li><strong>Linguagem das Cópias (<code>L<sub>2</sub> = {w#w | w &isin; {0,1}*}</code>):</strong> valida um único <code>#</code>; em cada rodada lê um bit à esquerda, <strong>guarda <code>0</code> ou <code>1</code> no estado do controle</strong>, marca com <code>X</code>, cruza <code>#</code>, confere o bit correspondente à direita, marca com <code>Y</code> e retorna.</li>
+        <li><strong>Técnica de Trilhas (Multi-trilha):</strong> cada célula armazena um par composto, ex.: <code>(a, 0)</code> não marcado e <code>(a, 1)</code> marcado. Preserva <code>m = n</code> expandindo apenas <code>&Gamma;</code>.</li>
+        <li><strong>Limite Finito de Configurações:</strong>
+          <div class="formula">N &le; |Q| &middot; (m + 2) &middot; |&Gamma;|<sup>m</sup></div>
+          Como <code>N</code> é finito, é decidível se há caminho de aceitação por busca em grafo, <strong>mas um ALL ainda pode entrar em ciclo (loop)</strong> se repetir configurações!
+        </li>
+      </ul>
+
+      <h2 id="comparacao">6. Comparação Direta para a Prova: MT (Fita Finita/Bilateral) vs. ALL</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Critério</th><th>MT Padrão (Entrada Finita, Fita Bilateral)</th><th>ALL (Fita Limitada)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tamanho da fita</strong></td><td>Infinita (<code>&Zopf;</code> ou infinita à direita com <code>&copy;</code>)</td><td>Limitada linearmente: <code>m &le; c &middot; n</code> entre <code>[</code> e <code>]</code></td></tr>
+            <tr><td><strong>Expansão de espaço</strong></td><td>Pode gravar fora da entrada (ex.: célula <code>-1</code> em <code>111 &rarr; 1000</code>)</td><td>Proibido ultrapassar ou sobrescrever <code>[</code> e <code>]</code></td></tr>
+            <tr><td><strong>Determinismo</strong></td><td>Determinística e Não-Determinística têm o mesmo poder</td><td>LBA vs. DLBA é problema em aberto</td></tr>
+            <tr><td><strong>Classe de Linguagens</strong></td><td>Tipo 0 (Enumeráveis Recursivamente)</td><td>Tipo 1 (Sensíveis ao Contexto)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 5: MT (Fita Finita) &amp; ALL
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
