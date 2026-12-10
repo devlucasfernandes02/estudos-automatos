@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Prova Resolvida (Passo a Passo) | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
+        <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
+        <li><a href="caderno.html">7. Modelo p/ Caderno (Copiar)</a></li>
+        <li><a href="prova-resolvida.html">8. Prova Resolvida (Passo a Passo)</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Questões da Prova</div>
+      <ul class="toc-list">
+        <li><a href="#q1">Questão 01 — Sucessor de 1111</a></li>
+        <li><a href="#q2">Questão 02 — Transições de C (10111)</a></li>
+        <li><a href="#q3">Questão 03 — ALL para aⁿbⁿcⁿ</a></li>
+        <li><a href="#q4">Questão 04 — ALL para w#w (w &ne; &varepsilon;)</a></li>
+        <li><a href="#q5">Questão 05 — MT Decidível</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 8 &bull; Resolução Completa da Prova (10,0 Pontos)</div>
+        <h1>Prova Resolvida — Resposta e Passo a Passo Explicativo</h1>
+        <p class="doc-lead">
+          Resolução detalhada de cada uma das 5 questões da prova, com explicação didática,
+          traço de execução célula a célula na fita e resposta-modelo pronta para estudar.
+        </p>
+      </header>
+
+      <!-- QUESTÃO 01 -->
+      <h2 id="q1">Questão 01 (2,0 Pontos) — Sucessor Binário de <code>1111</code></h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova</div>
+        <p style="margin-bottom:0">
+          <em>Descreva como uma máquina de Turing obtém o sucessor binário de <code>1111</code>, utilizando uma célula em branco à esquerda da entrada. Explique por que o resultado precisa de um bit adicional.</em>
+        </p>
+      </div>
+
+      <h3>Passo a Passo Explicativo</h3>
+      <ol>
+        <li><strong>Posição inicial e varredura (estado <code>V</code>):</strong> A entrada <code>1111</code> ocupa as posições <code>0, 1, 2, 3</code> da fita, cercada por células em branco <code>□</code> (inclusive na posição <code>-1</code> à esquerda e <code>4</code> à direita). O cabeçote começa em <code>h = 0</code> no estado <code>V</code>, caminha para a direita (<code>D</code>) lendo os quatro bits <code>1</code> até encontrar o primeiro <code>□</code> na posição <code>4</code>.</li>
+        <li><strong>Posicionamento no último bit:</strong> Ao ler <code>□</code> na posição <code>4</code>, a máquina recua uma célula para a esquerda (<code>E</code>) e entra no estado <code>C</code> (transporte/carry), ficando sobre o bit menos significativo (posição <code>3</code>).</li>
+        <li><strong>Propagação do transporte (<em>carry</em>) no estado <code>C</code>:</strong> Somar <code>1</code> a um bit <code>1</code> resulta em <code>0</code> e gera um "vai um" (carry = 1) para a esquerda. Assim, em cada posição (<code>3, 2, 1, 0</code>), o estado <code>C</code> lê <code>1</code>, escreve <code>0</code> e move para a esquerda (<code>E</code>).</li>
+        <li><strong>Uso da célula em branco à esquerda (posição <code>-1</code>):</strong> Ao sair da posição <code>0</code> para a esquerda, o cabeçote alcança a célula <code>-1</code>, que contém <code>□</code>. Como ainda há um "vai um" pendente, a máquina lê <code>□</code>, grava <code>1</code> nessa célula, permanece (<code>P</code>) e entra no estado de parada/aceitação <code>A</code>.</li>
+        <li><strong>Resultado final na fita:</strong> A fita passa a conter <code>10000</code> (nas posições <code>-1, 0, 1, 2, 3</code>), sem necessidade de deslocar os demais bits.</li>
+      </ol>
+
+      <div class="formula">
+        Traço resumido: (V,0,1111) &rarr; ... &rarr; (V,4,1111□) &rarr; (C,3,1111) &rarr; (C,2,1110) &rarr; (C,1,1100) &rarr; (C,0,1000) &rarr; (C,-1,□0000) &rarr; (A,-1,10000)
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Por que o resultado precisa de um bit adicional? (Resposta de Prova)</div>
+        <p style="margin-bottom:0">
+          Porque <code>1111</code> em binário representa o maior número representável com 4 bits (<code>2⁴ - 1 = 15</code> em decimal).
+          Ao somar <code>1</code>, ocorre um <strong>transporte (<em>carry</em> / <em>overflow</em>) em cascata</strong> por todos os 4 bits:
+          cada <code>1</code> vira <code>0</code> e o "vai um" final transborda além do bit mais significativo, exigindo uma 5ª casa binária
+          para representar <code>16 = 2⁴ = 10000₂</code>. Como a fita da Máquina de Turing é infinita para ambos os lados, ela utiliza
+          naturalmente a célula em branco <code>□</code> imediatamente à esquerda (posição <code>-1</code>) para gravar esse bit adicional.
+        </p>
+      </div>
+
+      <!-- QUESTÃO 02 -->
+      <h2 id="q2">Questão 02 (2,0 Pontos) — Transições do Estado <code>C</code> e Exemplo <code>10111</code></h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova</div>
+        <p style="margin-bottom:0">
+          <em>Uma máquina de Turing inicia a soma de 1 no estado <strong>C</strong>, com o cabeçote sobre o último bit da entrada. Escreva e explique as transições para a leitura de 1, 0 e □, de modo que a máquina produza o sucessor binário. Utilize <strong>A</strong> como estado de parada, <strong>E</strong> para deslocamento à esquerda, <strong>P</strong> para permanecer na mesma célula e □ para branco. Utilize a sequência a seguir com exemplo: <code>... □ □ 1 0 1 1 1 □ □ ...</code></em>
+        </p>
+      </div>
+
+      <h3>1. As Três Transições do Estado <code>C</code> (Fórmula e Explicação)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Transição Formal</th><th>Explicação Passo a Passo</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&delta;(C, 1) = (C, 0, E)</code></td>
+              <td>Lê <code>1</code>: somar 1 a 1 dá <code>0</code> e gera transporte ("vai 1"). Grava <code>0</code>, permanece no estado <code>C</code> e move o cabeçote para a esquerda (<code>E</code>) para somar o transporte ao próximo bit.</td>
+            </tr>
+            <tr>
+              <td><code>&delta;(C, 0) = (A, 1, P)</code></td>
+              <td>Lê <code>0</code>: somar 1 a 0 dá <code>1</code> e encerra o transporte ("vai 0"). Grava <code>1</code>, permanece na célula (<code>P</code>) e vai para o estado de parada <code>A</code>.</td>
+            </tr>
+            <tr>
+              <td><code>&delta;(C, □) = (A, 1, P)</code></td>
+              <td>Lê <code>□</code>: significa que todos os bits da entrada eram <code>1</code> e o transporte chegou à célula em branco à esquerda. Grava <code>1</code> (bit adicional), permanece (<code>P</code>) e para em <code>A</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Execução Passo a Passo no Exemplo <code>... □ □ 1 0 1 1 1 □ □ ...</code></h3>
+      <p>Considerando que a entrada <code>10111</code> ocupa os índices <code>0..4</code> e o cabeçote inicia no estado <code>C</code> sobre o último bit (índice <code>4</code>, destacado em amarelo na prova):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Passo</th><th>Estado</th><th>Posição (h)</th><th>Símbolo Lido</th><th>Transição Aplicada</th><th>Fita Resultante</th></tr></thead>
+          <tbody>
+            <tr><td>t = 0</td><td><code>C</code></td><td>4 (último bit)</td><td><code>1</code></td><td><code>&delta;(C, 1) = (C, 0, E)</code></td><td><code>... □ □ 1 0 1 1 <strong>0</strong> □ □ ...</code></td></tr>
+            <tr><td>t = 1</td><td><code>C</code></td><td>3</td><td><code>1</code></td><td><code>&delta;(C, 1) = (C, 0, E)</code></td><td><code>... □ □ 1 0 1 <strong>0</strong> 0 □ □ ...</code></td></tr>
+            <tr><td>t = 2</td><td><code>C</code></td><td>2</td><td><code>1</code></td><td><code>&delta;(C, 1) = (C, 0, E)</code></td><td><code>... □ □ 1 0 <strong>0</strong> 0 0 □ □ ...</code></td></tr>
+            <tr><td>t = 3</td><td><code>C</code></td><td>1</td><td><code>0</code></td><td><code>&delta;(C, 0) = (A, 1, P)</code></td><td><code>... □ □ 1 <strong>1</strong> 0 0 0 □ □ ...</code></td></tr>
+            <tr><td>t = 4</td><td><code>A</code></td><td>1</td><td>—</td><td>Estado de parada (fim)</td><td><code>... □ □ 1 1 0 0 0 □ □ ...</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Resultado:</strong> O sucessor binário de <code>10111₂</code> (23) é <code>11000₂</code> (24), obtido em 4 transições.</p>
+
+      <!-- QUESTÃO 03 -->
+      <h2 id="q3">Questão 03 (2,0 Pontos) — Estratégia de Marcação em ALL para <code>L = {aⁿbⁿcⁿ | n &ge; 1}</code></h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova</div>
+        <p style="margin-bottom:0">
+          <em>Descreva uma estratégia de marcação na fita para um ALL reconhecer <code>L = {aⁿbⁿcⁿ | n &ge; 1}</code>, verificando a ordem e a quantidade dos símbolos.</em>
+        </p>
+      </div>
+
+      <h3>Passo a Passo da Estratégia Completa (conforme Slides de ALL)</h3>
+      <p>Na fita limitada entre as fronteiras protegidas <code>[</code> e <code>]</code> (que não podem ser sobrescritas nem ultrapassadas), o ALL utiliza os símbolos auxiliares <code>X, Y, Z</code> para marcar respectivamente <code>a, b, c</code> em 4 etapas:</p>
+      <ol>
+        <li><strong>Etapa 1 — Verificação da ordem (<code>a⁺b⁺c⁺</code>):</strong> Partindo da posição <code>1</code> (logo após <code>[</code>), a máquina varre a fita para a direita garantindo que existe pelo menos um <code>a</code>, seguido de um ou mais <code>b</code>s, seguidos de um ou mais <code>c</code>s, até encontrar <code>]</code>. Se houver qualquer símbolo fora de ordem (ex.: <code>abcabc</code>) ou bloco faltando, rejeita imediatamente. Ao ler <code>]</code>, retorna para a esquerda até a fronteira <code>[</code> e avança para a posição <code>1</code>.</li>
+        <li><strong>Etapa 2 — Rodadas de marcação 1-para-1 (verificação de quantidade):</strong>
+          <ul>
+            <li>Encontra o primeiro <code>a</code> ainda não marcado (pulando os <code>X</code>s já gravados) e o substitui por <code>X</code>.</li>
+            <li>Avança para a direita (pulando <code>a</code>s e <code>Y</code>s) até encontrar o primeiro <code>b</code> livre e o substitui por <code>Y</code>.</li>
+            <li>Avança para a direita (pulando <code>b</code>s e <code>Z</code>s) até encontrar o primeiro <code>c</code> livre e o substitui por <code>Z</code>.</li>
+            <li>Se em algum momento faltar <code>b</code> ou <code>c</code> antes de <code>]</code>, rejeita. Caso contrário, retorna para a esquerda até <code>[</code> para iniciar nova rodada.</li>
+          </ul>
+        </li>
+        <li><strong>Etapa 3 — Fim das rodadas e checagem final:</strong> Quando, ao procurar o próximo <code>a</code> livre no início da rodada, a máquina encontra diretamente um <code>Y</code>, significa que todos os <code>a</code>s já foram marcados com <code>X</code>.</li>
+        <li><strong>Etapa 4 — Conferência de sobras:</strong> A máquina varre o restante da fita até <code>]</code> verificando se restam <strong>apenas</strong> marcas <code>Y</code> e <code>Z</code>. Se encontrar algum <code>b</code> ou <code>c</code> não marcado, rejeita (havia excesso); se chegar a <code>]</code> só com <code>Y</code> e <code>Z</code>, <strong>aceita</strong>.</li>
+      </ol>
+
+      <div class="formula">
+        Exemplo de evolução na fita para aabbcc: &nbsp; [aabbcc] &rarr; [XabYbc] &rarr; [XXYYZZ] &rarr; checa Y,Z até ] &rarr; ACEITA
+      </div>
+
+      <!-- QUESTÃO 04 -->
+      <h2 id="q4">Questão 04 (2,0 Pontos) — ALL para <code>L = {w#w | w &isin; {0,1}⁺}</code> (Rejeitando <code>w</code> Vazio)</h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova</div>
+        <p style="margin-bottom:0">
+          <em>Explique como um ALL pode reconhecer <code>L = {w#w | w &isin; {0,1}⁺}</code>, comparando os dois blocos e rejeitando entradas nas quais <strong>w seja vazio</strong>.</em>
+        </p>
+      </div>
+
+      <h3>Passo a Passo Explicativo</h3>
+      <ol>
+        <li><strong>Validação inicial (rejeitar <code>w</code> vazio e formato inválido):</strong>
+          <ul>
+            <li>A partir da posição <code>1</code> (após <code>[</code>), a máquina exige ler <strong>pelo menos um bit</strong> (<code>0</code> ou <code>1</code>) antes do separador <code>#</code>. Se ler <code>#</code> logo na primeira célula útil (entrada <code>[#...]</code>), rejeita imediatamente — garantindo que o primeiro bloco não seja vazio.</li>
+            <li>Após ler um único <code>#</code>, exige ler <strong>pelo menos um bit</strong> (<code>0</code> ou <code>1</code>) antes de <code>]</code> (se ler <code>]</code> ou outro <code>#</code> logo após <code>#</code>, rejeita). Assim, entradas como <code>#</code>, <code>#01</code>, <code>01#</code> ou <code>01#01#01</code> são todas rejeitadas antes mesmo da comparação, e o restante da fita fica validado como <code>{0,1}⁺#{0,1}⁺</code>.</li>
+            <li>Ao atingir <code>]</code>, retorna até <code>[</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Comparação bloco a bloco (memorização no controle finito):</strong>
+          <ul>
+            <li>Na esquerda (antes de <code>#</code>), pula os símbolos já marcados com <code>X</code> e lê o próximo bit livre:
+              <ul>
+                <li>Se ler <code>0</code>: marca com <code>X</code> e muda para um estado que <strong>memoriza <code>0</code></strong> no controle.</li>
+                <li>Se ler <code>1</code>: marca com <code>X</code> e muda para um estado que <strong>memoriza <code>1</code></strong> no controle.</li>
+              </ul>
+            </li>
+            <li>Cruza o separador <code>#</code>, pula as marcas <code>Y</code> já feitas no segundo bloco e lê o primeiro bit livre à direita:
+              <ul>
+                <li>Se esse bit for igual ao bit memorizado no estado, marca-o com <code>Y</code> e volta para <code>[</code> para a próxima rodada.</li>
+                <li>Se for diferente (ou se encontrar <code>]</code> antes de achar o bit), <strong>rejeita</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Condição de aceitação:</strong> Quando todos os bits do primeiro bloco foram marcados com <code>X</code> (ao procurar o próximo bit livre à esquerda, lê <code>#</code>), a máquina cruza <code>#</code> e verifica se restam <strong>apenas</strong> marcas <code>Y</code> até <code>]</code>. Se não sobrar nenhum <code>0</code> ou <code>1</code> no segundo bloco, <strong>aceita</strong>; caso contrário, rejeita.</li>
+      </ol>
+
+      <!-- QUESTÃO 05 -->
+      <h2 id="q5">Questão 05 (2,0 Pontos) — Máquina de Turing Decidível</h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova</div>
+        <p style="margin-bottom:0">
+          <em>Defina uma máquina de Turing decidível e explique como ela deve se comportar diante de entradas que pertencem à linguagem e de entradas que não pertencem a ela.</em>
+        </p>
+      </div>
+
+      <h3>Definição Formal e Comportamento (Livro Seção 4.4.2 + Slides)</h3>
+      <div class="box exemplo">
+        <div class="box-title">Resposta-Modelo Completa</div>
+        <p>
+          Uma Máquina de Turing <strong>decidível</strong> (ou <em>decisora</em>) é uma Máquina de Turing <code>M</code> que
+          <strong>sempre pára em um número finito de passos para qualquer palavra de entrada</strong> <code>w &isin; &Sigma;*</code>,
+          ou seja, nunca entra em ciclo infinito (<code>LOOP(M) = &empty;</code>). A linguagem reconhecida por uma MT decidível
+          é chamada de <strong>Linguagem Recursiva</strong> (ou Decidível).
+        </p>
+        <p>Formalmente, para uma linguagem <code>L &sube; &Sigma;*</code>:</p>
+        <div class="formula">
+          ACEITA(M) = L &nbsp;&nbsp;|&nbsp;&nbsp; REJEITA(M) = &Sigma;* - L &nbsp;&nbsp;|&nbsp;&nbsp; LOOP(M) = &empty;
+        </div>
+        <ul style="margin-bottom:0">
+          <li><strong>Quando a entrada pertence à linguagem (<code>w &isin; L</code>):</strong> a máquina executa um número finito de transições e pára obrigatoriamente no estado de <strong>aceitação</strong> (<code>F</code> / <code>A</code>), aceitando <code>w</code>.</li>
+          <li><strong>Quando a entrada NÃO pertence à linguagem (<code>w &notin; L</code>):</strong> a máquina também executa um número finito de transições e pára obrigatoriamente <strong>rejeitando</strong> <code>w</code> (seja atingindo o estado de rejeição <code>R</code>, encontrando uma transição indefinida ou tentando mover à esquerda do marcador inicial), <strong>sem jamais entrar em loop infinito</strong>.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 8: Prova Resolvida Passo a Passo
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

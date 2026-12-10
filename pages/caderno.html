@@ -29,10 +29,13 @@
         <li><a href="maquinas-turing.html">5. MT (Fita Finita) &amp; ALL</a></li>
         <li><a href="quiz.html">6. 5 Questões Abertas &amp; Quiz</a></li>
         <li><a href="caderno.html">7. Modelo p/ Caderno (Copiar)</a></li>
+        <li><a href="prova-resolvida.html">8. Prova Resolvida (Passo a Passo)</a></li>
       </ul>
 
       <div class="sidebar-heading">Nesta Página</div>
       <ul class="toc-list">
+        <li><a href="#bloco-prova">Parte P: Prova Resolvida (Q1–Q5)</a></li>
+        <li><a href="#bloco-similares">Parte S: 5 Parecidas p/ Resolver</a></li>
         <li><a href="#bloco-mt">Parte A: MT (Fita Finita) — 4 Ex.</a></li>
         <li><a href="#bloco-all">Parte B: ALL (Fita Limitada) — 4 Ex.</a></li>
         <li><a href="#bloco-chomsky">Parte C: Hierarquia de Chomsky — 4 Ex.</a></li>
@@ -56,6 +59,100 @@
       </header>
 
       <div id="caderno-texto">
+
+      <h2 id="bloco-prova">Parte P — Prova Resolvida (Questões 01 a 05 Passo a Passo)</h2>
+
+      <div class="box">
+        <div class="box-title">P1 (Questão 01). Sucessor Binário de 1111 e Bit Adicional</div>
+        <p><strong>Enunciado:</strong> Descreva como uma MT obtém o sucessor binário de <code>1111</code> utilizando uma célula em branco à esquerda da entrada e explique por que o resultado precisa de um bit adicional.</p>
+        <p><strong>Passo 1:</strong> No estado <code>V</code>, a MT varre <code>1111</code> para a direita até o primeiro <code>□</code> (posição 4) e recua (<code>E</code>) para o estado <code>C</code> na posição 3 (último bit).</p>
+        <p><strong>Passo 2:</strong> Em <code>C</code>, ao ler <code>1</code>, grava <code>0</code> e move para a esquerda (<code>E</code>), propagando o "vai um" (<code>1111 &rarr; 1110 &rarr; 1100 &rarr; 1000 &rarr; □0000</code>).</p>
+        <p><strong>Passo 3:</strong> Na posição <code>-1</code> (célula em branco à esquerda), <code>C</code> lê <code>□</code>, grava <code>1</code>, permanece (<code>P</code>) e pára em <code>A</code>, obtendo <code>10000</code>.</p>
+        <p><strong>Por que precisa de um bit adicional:</strong> <code>1111₂ = 15 = 2⁴ - 1</code> é o maior valor de 4 bits. Somar 1 gera transporte em cascata por todos os 4 bits, exigindo uma 5ª posição (<code>16 = 2⁴ = 10000₂</code>), gravada na célula <code>□</code> à esquerda.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">P2 (Questão 02). Transições do Estado C e Exemplo 10111</div>
+        <p><strong>Enunciado:</strong> Iniciando no estado <code>C</code> sobre o último bit, escreva e explique as transições para <code>1</code>, <code>0</code> e <code>□</code> (parada <code>A</code>, esquerda <code>E</code>, permanece <code>P</code>) e trace <code>... □ □ 1 0 1 1 1 □ □ ...</code>.</p>
+        <p><strong>Passo 1 (Transições):</strong><br/>
+          &bull; <code>&delta;(C, 1) = (C, 0, E)</code>: 1 + 1 = 0 e vai 1; grava 0, fica em <code>C</code> e anda à esquerda.<br/>
+          &bull; <code>&delta;(C, 0) = (A, 1, P)</code>: 0 + 1 = 1 e encerra o vai-um; grava 1, permanece e pára em <code>A</code>.<br/>
+          &bull; <code>&delta;(C, □) = (A, 1, P)</code>: todos os bits eram 1; grava o bit adicional 1 no branco à esquerda e pára em <code>A</code>.
+        </p>
+        <p><strong>Passo 2 (Traço de <code>10111</code>):</strong> <code>(C,4,10111) &vdash; (C,3,10110) &vdash; (C,2,10100) &vdash; (C,1,10000) &vdash; (A,1,11000)</code>.</p>
+        <p><strong>Resposta Final:</strong> <code>11000</code> em 4 transições.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">P3 (Questão 03). Estratégia de Marcação em ALL para L = {aⁿbⁿcⁿ | n &ge; 1}</div>
+        <p><strong>Passo 1 (Validar ordem):</strong> Da posição 1 até <code>]</code>, verifica se a fita segue exatamente <code>a⁺b⁺c⁺</code> (rejeita se houver fora de ordem ou bloco vazio) e retorna até <code>[</code>.</p>
+        <p><strong>Passo 2 (Marcação 1-para-1):</strong> Em cada rodada, marca o 1º <code>a</code> livre com <code>X</code>, avança e marca o 1º <code>b</code> livre com <code>Y</code>, avança e marca o 1º <code>c</code> livre com <code>Z</code>, e volta até <code>[</code>.</p>
+        <p><strong>Passo 3 (Checagem final):</strong> Quando ao buscar <code>a</code> encontra <code>Y</code>, varre o restante até <code>]</code> confirmando que só existem <code>Y</code> e <code>Z</code> (sem sobras de <code>b</code> ou <code>c</code>) e aceita.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">P4 (Questão 04). ALL para L = {w#w | w &isin; {0,1}⁺} (Rejeitando w Vazio)</div>
+        <p><strong>Passo 1 (Rejeitar w vazio e validar formato):</strong> Exige pelo menos um bit (<code>0</code> ou <code>1</code>) antes de <code>#</code> e pelo menos um bit após <code>#</code> até <code>]</code> (rejeitando <code>#</code>, <code>#01</code>, <code>01#</code> ou múltiplos <code>#</code>). Retorna até <code>[</code>.</p>
+        <p><strong>Passo 2 (Comparação):</strong> Pula <code>X</code>s à esquerda, lê o próximo bit livre, marca com <code>X</code> e <strong>memoriza 0 ou 1 no estado de controle</strong>. Cruza <code>#</code>, pula <code>Y</code>s, confere se o próximo bit livre é igual ao memorizado (se for, marca <code>Y</code> e volta a <code>[</code>; se não, rejeita).</p>
+        <p><strong>Passo 3 (Aceitação):</strong> Quando lê <code>#</code> ao procurar bit livre à esquerda, confere se restam apenas <code>Y</code>s até <code>]</code> e aceita.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">P5 (Questão 05). Definição de MT Decidível e Comportamento</div>
+        <p><strong>Definição:</strong> MT decidível (decisora) é uma MT <code>M</code> que <strong>sempre pára</strong> em número finito de passos para qualquer entrada <code>w &isin; &Sigma;*</code>, isto é, <code>LOOP(M) = &empty;</code> (reconhece Linguagens Recursivas).</p>
+        <p><strong>Para <code>w &isin; L</code>:</strong> pára em estado de aceitação (<code>F</code> / <code>A</code>), aceitando <code>w</code>.</p>
+        <p><strong>Para <code>w &notin; L</code>:</strong> pára rejeitando <code>w</code> (em estado <code>R</code>, transição indefinida ou movimento à esquerda do início), sem jamais entrar em loop infinito.</p>
+      </div>
+
+      <h2 id="bloco-similares">Parte S — 5 Questões Parecidas com a Prova (Para Resolver no Caderno)</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">S1 (Parecida com Q1). Sucessor Binário de 11111 (5 bits)</div>
+        <p><strong>Enunciado:</strong> Descreva passo a passo como uma MT obtém o sucessor binário de <code>11111</code> usando a célula em branco à esquerda e explique por que o resultado precisa de um 6º bit.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Passo 1:</strong> Estado <code>V</code> varre posições <code>0..4</code> até <code>□</code> (pos. 5) e recua para <code>C</code> na pos. 4. &nbsp;<strong>Passo 2:</strong> <code>C</code> troca os cinco <code>1</code>s por <code>0</code> caminhando à esquerda até a pos. <code>-1</code>. &nbsp;<strong>Passo 3:</strong> Em <code>-1</code> lê <code>□</code>, grava <code>1</code> e pára em <code>A</code>: <code>100000</code>. &nbsp;<strong>Motivo:</strong> <code>11111₂ = 31 = 2⁵ - 1</code>; somar 1 causa carry em cascata exigindo 6 bits (<code>32 = 2⁵ = 100000₂</code>).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">S2 (Parecida com Q2). Transições de C no Exemplo ... □ □ 1 1 0 1 1 □ □ ...</div>
+        <p><strong>Enunciado:</strong> Iniciando no estado <code>C</code> sobre o último bit de <code>11011</code>, aplique as transições <code>&delta;(C, 1)</code>, <code>&delta;(C, 0)</code> e <code>&delta;(C, □)</code> passo a passo até parar em <code>A</code>.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Transições:</strong> <code>&delta;(C,1)=(C,0,E)</code>, <code>&delta;(C,0)=(A,1,P)</code>, <code>&delta;(C,□)=(A,1,P)</code>.<br/>
+          <strong>Traço (índices 0..4):</strong> <code>(C, 4, 11011) &vdash; (C, 3, 11010) &vdash; (C, 2, 11000) &vdash; (A, 2, 11100)</code>.<br/>
+          <strong>Resultado:</strong> <code>11100₂</code> (28) em 3 transições (não precisou usar <code>□</code> à esquerda pois havia um <code>0</code> na pos. 2).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">S3 (Parecida com Q3). Estratégia de Marcação em ALL para L = {0ⁿ1ⁿ2ⁿ | n &ge; 1}</div>
+        <p><strong>Enunciado:</strong> Descreva a estratégia de marcação na fita para um ALL reconhecer <code>L = {0ⁿ1ⁿ2ⁿ | n &ge; 1}</code>, verificando ordem e quantidade.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>1. Ordem:</strong> Valida <code>0⁺1⁺2⁺</code> entre <code>[</code> e <code>]</code> e volta a <code>[</code>. &nbsp;<strong>2. Quantidade:</strong> Marca 1º <code>0 &rarr; X</code>, 1º <code>1 &rarr; Y</code>, 1º <code>2 &rarr; Z</code> e volta a <code>[</code>. &nbsp;<strong>3. Checagem:</strong> Ao encontrar <code>Y</code> no lugar de <code>0</code>, confirma que só restam <code>Y</code> e <code>Z</code> até <code>]</code> e aceita (ex.: <code>[001122] &rarr; [X0Y1Z2] &rarr; [XXYYZZ]</code>).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">S4 (Parecida com Q4). ALL para L = {w$w | w &isin; {a, b}⁺} (Rejeitando w Vazio)</div>
+        <p><strong>Enunciado:</strong> Explique como um ALL reconhece <code>L = {w$w | w &isin; {a, b}⁺}</code>, comparando os dois blocos e rejeitando entradas com <code>w</code> vazio.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>1. Validação:</strong> Exige formato <code>{a,b}⁺${a,b}⁺</code> (rejeita se <code>$</code> aparecer logo após <code>[</code> ou logo antes de <code>]</code>). &nbsp;<strong>2. Comparação:</strong> Marca próximo símbolo livre à esquerda com <code>X</code> memorizando <code>a</code> ou <code>b</code> no controle, cruza <code>$</code>, pula <code>Y</code>s e casa o mesmo símbolo à direita marcando <code>Y</code>. &nbsp;<strong>3. Aceitação:</strong> Quando acabam símbolos à esquerda (lê <code>$</code>), confere se só há <code>Y</code>s até <code>]</code> e aceita.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">S5 (Parecida com Q5). MT Decidível (Recursiva) vs. MT Semidecidível (Enum. Recursivamente)</div>
+        <p><strong>Enunciado:</strong> Compare o comportamento de uma MT decidível com uma MT que reconhece apenas uma linguagem Enumerável Recursivamente diante de entradas <code>w &isin; L</code> e <code>w &notin; L</code>.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>MT Decidível (Linguagem Recursiva):</strong> Para <code>w &isin; L</code> pára aceitando; para <code>w &notin; L</code> pára rejeitando (<code>LOOP(M) = &empty;</code>).<br/>
+          <strong>MT Semidecidível (Tipo 0 — Enum. Recursivamente):</strong> Para <code>w &isin; L</code> pára aceitando; porém para <code>w &notin; L</code> pode parar rejeitando <strong>ou entrar em loop infinito</strong> (<code>LOOP(M) &ne; &empty;</code>).</p>
+        </details>
+      </div>
 
       <h2 id="bloco-mt">Parte A — Máquina de Turing (Fita Finita / Bilateral, Entrada Finita)</h2>
 
