@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. ALL (Fita Limitada) | Linguagens Formais e Autômatos</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../index.html">
+        Linguagens Formais e Autômatos
+        <span class="site-subtitle">Caderno de Estudos &bull; Foco de Prova: MT Fita Finita, ALL &amp; Hierarquia de Chomsky</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button">Sumário</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-heading">Módulos</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html">0. Visão Geral &amp; Roteiro</a></li>
+        <li><a href="hierarquia-chomsky.html">1. Hierarquia de Chomsky</a></li>
+        <li><a href="automatos-finitos.html">2. Autômatos Finitos (AFD)</a></li>
+        <li><a href="gramaticas-glc.html">3. Gramáticas Livres do Contexto</a></li>
+        <li><a href="automatos-pilha.html">4. Autômatos com Pilha</a></li>
+        <li><a href="maquinas-turing.html">5. MT (Fita Finita)</a></li>
+        <li><a href="all.html">6. ALL (Fita Limitada)</a></li>
+        <li><a href="quiz.html">7. 5 Questões Abertas &amp; Quiz</a></li>
+        <li><a href="caderno.html">8. Modelo p/ Caderno (Copiar)</a></li>
+        <li><a href="prova-resolvida.html">9. Provas Resolvidas (A e B)</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Nesta Página</div>
+      <ul class="toc-list">
+        <li><a href="#o-que-e">1. O que é um ALL?</a></li>
+        <li><a href="#definicao">2. Definição Formal (Slides + Livro)</a></li>
+        <li><a href="#marcacoes">3. Para que servem X, Y e Z?</a></li>
+        <li><a href="#akbkck">4. Exemplo Completo: aᵏbᵏcᵏ</a></li>
+        <li><a href="#copias-trilhas">5. Cópias (w#w), Trilhas e Limite N</a></li>
+        <li><a href="#comparacao">6. Comparação: ALL vs. MT</a></li>
+        <li><a href="#exercicios-all">7. Exercícios Abertos (ALL)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header class="doc-header">
+        <div class="doc-kicker">Módulo 6 &bull; Autômato_linearmente_limitado.pdf + Livro.pdf (Seção 4.7)</div>
+        <h1>Autômato Linearmente Limitado (ALL / Fita Limitada)</h1>
+        <p class="doc-lead">
+          O que é o ALL, qual a limitação de espaço imposta à fita, papel das marcações <code>X, Y, Z</code>,
+          tabela completa de transições para <code>aᵏbᵏcᵏ</code>, linguagem <code>w#w</code>, trilhas e limite de configurações.
+        </p>
+      </header>
+
+      <h2 id="o-que-e">1. O que é um Autômato Linearmente Limitado (ALL)?</h2>
+      <div class="box">
+        <div class="box-title">Explicação Conceitual e Limitação de Espaço</div>
+        <p>
+          Um <strong>Autômato Linearmente Limitado (ALL)</strong> — chamado no livro de <em>Máquina de Turing com Fita Limitada</em> —
+          é uma variação da Máquina de Turing (com possibilidade de não-determinismo) que reconhece exatamente a classe das
+          <strong>Linguagens Sensíveis ao Contexto (Tipo 1)</strong> da Hierarquia de Chomsky (Teorema 4.13).
+        </p>
+        <p style="margin-bottom:0">
+          <strong>Limitação de espaço imposta à fita:</strong> Diferente da MT padrão (cuja fita é infinita), no ALL a fita regravável
+          tem comprimento <strong>limitado linearmente ao tamanho <code>n = |w|</code> da palavra de entrada</strong>, obedecendo à relação
+          <code>m &le; c &middot; n</code> (nos slides <code>c = 1</code>, logo <code>m = n</code> células úteis). A entrada fica cercada por
+          dois marcadores de fronteira fixos e protegidos — <code>[</code> à esquerda (pos. 0) e <code>]</code> à direita (pos. <code>m+1</code>),
+          ou <code>&copy;</code> e <code>&dagger;</code> no livro — que <strong>não podem ser sobrescritos nem ultrapassados</strong> pelo cabeçote.
+        </p>
+      </div>
+
+      <h2 id="definicao">2. Definição Formal (Slides + Livro Seção 4.7)</h2>
+      <div class="box">
+        <div class="box-title">7-upla (Slides) e 8-upla (Livro Def. 4.12)</div>
+        <div class="formula">
+          Slides: M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>aceita</sub>, q<sub>rejeita</sub>), &nbsp; &delta;(q, s) = (r, t, d), &nbsp; d &isin; {E, D, P}<br />
+          Livro: M = (&Sigma;, Q, &delta;, q<sub>0</sub>, F, V, &copy;, &dagger;), &nbsp; &delta;: Q &times; (&Sigma; &cup; V &cup; {&copy;, &dagger;}) &rarr; 2<sup>Q &times; (&Sigma; &cup; V &cup; {&copy;, &dagger;}) &times; {E, D}</sup>
+        </div>
+        <ul style="margin-bottom:0">
+          <li><strong>Configuração:</strong> <code>C = (q, i, t)</code> (estado atual, posição <code>i</code> de <code>0</code> a <code>m+1</code>, conteúdo completo da fita).</li>
+          <li><strong>Não-determinismo:</strong> basta existir pelo menos um caminho finito até <code>q<sub>aceita</sub></code> para aceitar. É um <strong>problema em aberto</strong> se ALL determinístico equivale a ALL não-determinístico (<code>LBA vs. DLBA</code>).</li>
+        </ul>
+      </div>
+
+      <h2 id="marcacoes">3. Para que servem as marcações <code>X, Y, Z</code> na fita?</h2>
+      <p>Como o ALL não tem pilha separada e não pode expandir a fita além de <code>[</code> e <code>]</code>, as marcações com símbolos auxiliares (<code>X, Y, Z &isin; &Gamma; \ &Sigma;</code>) cumprem três funções essenciais:</p>
+      <ul>
+        <li><strong>Associação 1-para-1 entre blocos:</strong> permitem parear exatamente um símbolo de cada grupo por rodada (ex.: <code>a &rarr; X</code>, <code>b &rarr; Y</code>, <code>c &rarr; Z</code>).</li>
+        <li><strong>Evitar recontagem:</strong> distinguem símbolos já processados dos ainda livres durante as idas e vindas do cabeçote.</li>
+        <li><strong>Detectar término e sobras:</strong> ao encontrar <code>Y</code> onde se esperava <code>a</code>, o ALL sabe que todos os <code>a</code>s acabaram e inicia a checagem final até <code>]</code>.</li>
+      </ul>
+
+      <h2 id="akbkck">4. Exemplo Completo dos Slides: L<sub>1</sub> = {a<sup>k</sup>b<sup>k</sup>c<sup>k</sup> : k &ge; 1}</h2>
+      <p><code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>9</sub>, q<sub>10</sub>)</code> com <code>Q = {q<sub>0</sub>..q<sub>10</sub>}</code>, <code>&Sigma; = {a, b, c}</code>, <code>&Gamma; = {a, b, c, X, Y, Z, [, ]}</code>. Combinações omitidas vão para <code>q<sub>10</sub></code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Estado</th><th>Lê</th><th>Escreve</th><th>Move</th><th>Próx.</th><th>Fase</th></tr></thead>
+          <tbody>
+            <tr><td>q<sub>0</sub></td><td>a</td><td>a</td><td>D</td><td>q<sub>1</sub></td><td>Exige &ge;1 <code>a</code></td></tr>
+            <tr><td>q<sub>1</sub></td><td>a / b</td><td>a / b</td><td>D</td><td>q<sub>1</sub> / q<sub>2</sub></td><td>Valida <code>a⁺</code> e passa a <code>b</code></td></tr>
+            <tr><td>q<sub>2</sub></td><td>b / c</td><td>b / c</td><td>D</td><td>q<sub>2</sub> / q<sub>3</sub></td><td>Valida <code>b⁺</code> e passa a <code>c</code></td></tr>
+            <tr><td>q<sub>3</sub></td><td>c / ]</td><td>c / ]</td><td>D / E</td><td>q<sub>3</sub> / q<sub>4</sub></td><td>Confirma ordem <code>a⁺b⁺c⁺</code></td></tr>
+            <tr><td>q<sub>4</sub></td><td>a,b,c,X,Y,Z / [</td><td>mesmo / [</td><td>E / D</td><td>q<sub>4</sub> / q<sub>5</sub></td><td>Retorna a <code>[</code></td></tr>
+            <tr><td>q<sub>5</sub></td><td>X / a / Y</td><td>X / X / Y</td><td>D</td><td>q<sub>5</sub> / q<sub>6</sub> / q<sub>8</sub></td><td>Marca <code>a&rarr;X</code> ou vai checar</td></tr>
+            <tr><td>q<sub>6</sub></td><td>a,Y / b</td><td>mesmo / Y</td><td>D</td><td>q<sub>6</sub> / q<sub>7</sub></td><td>Busca <code>b</code> livre</td></tr>
+            <tr><td>q<sub>7</sub></td><td>b,Z / c</td><td>mesmo / Z</td><td>D / E</td><td>q<sub>7</sub> / q<sub>4</sub></td><td>Marca <code>c&rarr;Z</code> e volta</td></tr>
+            <tr><td>q<sub>8</sub></td><td>Y,Z / ]</td><td>mesmo / ]</td><td>D / P</td><td>q<sub>8</sub> / q<sub>9</sub></td><td>Checagem final &rarr; Aceita</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Complexidade:</strong> espaço <code>O(n)</code> e tempo <code>O(n²)</code> (<code>abc</code>: 18 passos; <code>aabbcc</code>: 43; <code>aaabbbccc</code>: 78).</p>
+
+      <h2 id="copias-trilhas">5. Cópias (<code>w#w</code>), Técnica de Trilhas e Limite de Configurações</h2>
+      <ul>
+        <li><strong>Linguagem das Cópias (<code>L<sub>2</sub> = {w#w | w &isin; {0,1}*}</code> ou <code>{0,1}⁺</code>):</strong> valida formato e quantidade de <code>#</code>; em cada rodada lê um bit livre à esquerda, marca <code>X</code>, <strong>memoriza <code>0</code> ou <code>1</code> no estado</strong>, cruza <code>#</code>, casa o bit à direita marcando <code>Y</code> e volta.</li>
+        <li><strong>Técnica de Trilhas:</strong> armazena pares <code>(símbolo, marca)</code> em uma mesma célula (ex.: <code>(a, 0)</code> e <code>(a, 1)</code>), mantendo <code>m = n</code>.</li>
+        <li><strong>Limite Finito de Configurações:</strong>
+          <div class="formula">N &le; |Q| &middot; (m + 2) &middot; |&Gamma;|<sup>m</sup></div>
+          Embora <code>N</code> seja finito (tornando decidível se há caminho até <code>q<sub>aceita</sub></code>), <strong>um ALL ainda pode entrar em ciclo infinito</strong> se repetir configurações.
+        </li>
+      </ul>
+
+      <h2 id="comparacao">6. Comparação Direta: ALL vs. MT Padrão</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Critério</th><th>ALL (Fita Limitada)</th><th>MT Padrão (Fita Ilimitada)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Espaço da fita</strong></td><td>Limitado linearmente (<code>m &le; c &middot; n</code>) entre <code>[</code> e <code>]</code></td><td>Infinito (<code>&Zopf;</code> ou infinito à direita com <code>&copy;</code>)</td></tr>
+            <tr><td><strong>Expansão</strong></td><td>Proibido ultrapassar <code>[</code> ou <code>]</code></td><td>Pode usar células novas (ex.: <code>-1</code> em <code>111 &rarr; 1000</code>)</td></tr>
+            <tr><td><strong>Classe</strong></td><td>Tipo 1 (Sensíveis ao Contexto)</td><td>Tipo 0 (Enumeráveis Recursivamente)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="exercicios-all">7. Exercícios Abertos — ALL</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício ALL1 — Parênteses Balanceados {(ⁿ)ⁿ | n &ge; 1} em Fita Limitada</div>
+        <p>Construa a 7-upla <code>M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, q<sub>A</sub>, q<sub>R</sub>)</code> de um ALL para <code>{(ⁿ)ⁿ | n &ge; 1}</code> e trace <code>[(())]</code>.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Rascunhe a 7-upla, lógica de δ e traço de [(())]..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <div class="formula">Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>, q<sub>4</sub>, q<sub>5</sub>, q<sub>A</sub>, q<sub>R</sub>}, &nbsp; &Sigma; = {(, )}, &nbsp; &Gamma; = {(, ), X, Y, [, ]}</div>
+          <p><code>q<sub>0</sub>..q<sub>2</sub></code> validam ordem <code>(⁺)⁺</code>; <code>q<sub>3</sub></code> marca <code>( &rarr; X</code>; <code>q<sub>4</sub></code> marca <code>) &rarr; Y</code>; <code>q<sub>5</sub></code> confirma apenas <code>Y</code> até <code>] &rarr; q<sub>A</sub></code>. Traço: <code>[(())] &rarr; [X(Y)] &rarr; [XXYY] &rarr; q<sub>A</sub></code>.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Exercício ALL2 — Cálculo de Configurações Máximas e Ciclo em Fita Limitada</div>
+        <p>Dado um ALL com <code>|Q| = 6</code>, <code>&Gamma; = {a, b, X, [, ]}</code> e <code>n = m = 4</code>: calcule <code>N</code> e dê um exemplo de loop infinito.</p>
+        <textarea rows="3" style="width:100%; padding:0.55rem; font-family:Consolas,monospace; margin-bottom:0.55rem; border:1px solid #dedcd5;" placeholder="Calcule N e escreva duas transições que formam ciclo..."></textarea>
+        <details>
+          <summary>Ver Passo a Passo e Resposta Completa</summary>
+          <p><strong>Cálculo:</strong> <code>N &le; 6 &times; (4 + 2) &times; 5⁴ = 6 &times; 6 &times; 625 = 22.500</code> configurações.</p>
+          <p><strong>Exemplo de loop (Slide 14):</strong> Em <code>[ab]</code>, <code>&delta;(q<sub>1</sub>, a) = (q<sub>2</sub>, a, D)</code> e <code>&delta;(q<sub>2</sub>, b) = (q<sub>1</sub>, b, E)</code> repetem <code>(q<sub>1</sub>, 1, [ab])</code> indefinidamente.</p>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Linguagens Formais e Autômatos &bull; Módulo 6: ALL (Fita Limitada)
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
