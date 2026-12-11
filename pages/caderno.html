@@ -34,8 +34,10 @@
 
       <div class="sidebar-heading">Nesta Página</div>
       <ul class="toc-list">
-        <li><a href="#bloco-prova">Parte P: Prova Resolvida (Q1–Q5)</a></li>
-        <li><a href="#bloco-similares">Parte S: 5 Parecidas p/ Resolver</a></li>
+        <li><a href="#bloco-prova">Parte P-A: Prova A Resolvida</a></li>
+        <li><a href="#bloco-prova-b">Parte P-B: Prova B Resolvida</a></li>
+        <li><a href="#bloco-similares">Parte S-A: 5 Parecidas c/ Prova A</a></li>
+        <li><a href="#bloco-similares-b">Parte S-B: 5 Parecidas c/ Prova B</a></li>
         <li><a href="#bloco-mt">Parte A: MT (Fita Finita) — 4 Ex.</a></li>
         <li><a href="#bloco-all">Parte B: ALL (Fita Limitada) — 4 Ex.</a></li>
         <li><a href="#bloco-chomsky">Parte C: Hierarquia de Chomsky — 4 Ex.</a></li>
@@ -60,7 +62,7 @@
 
       <div id="caderno-texto">
 
-      <h2 id="bloco-prova">Parte P — Prova Resolvida (Questões 01 a 05 Passo a Passo)</h2>
+      <h2 id="bloco-prova">Parte P-A — Prova A Resolvida (Questões 01 a 05 Passo a Passo)</h2>
 
       <div class="box">
         <div class="box-title">P1 (Questão 01). Sucessor Binário de 1111 e Bit Adicional</div>
@@ -104,7 +106,40 @@
         <p><strong>Para <code>w &notin; L</code>:</strong> pára rejeitando <code>w</code> (em estado <code>R</code>, transição indefinida ou movimento à esquerda do início), sem jamais entrar em loop infinito.</p>
       </div>
 
-      <h2 id="bloco-similares">Parte S — 5 Questões Parecidas com a Prova (Para Resolver no Caderno)</h2>
+      <h2 id="bloco-prova-b">Parte P-B — Prova B Resolvida (Questões 01 a 05 Passo a Passo)</h2>
+
+      <div class="box">
+        <div class="box-title">PB1 (Prova B — Q01). Sucessor Binário de 10111 (Passo a Passo)</div>
+        <p><strong>Enunciado:</strong> Determine o sucessor binário de <code>10111</code> e descreva passo a passo as alterações na fita e movimentos do cabeçote.</p>
+        <p><strong>Passo 1 (Varredura em V):</strong> Começa em <code>h=0</code> (<code>V</code>), percorre <code>1,0,1,1,1</code> para a direita (<code>D</code>) sem alterar até ler <code>□</code> em <code>h=5</code>, então recua (<code>E</code>) para <code>h=4</code> no estado <code>C</code>.</p>
+        <p><strong>Passo 2 (Soma/Carry em C):</strong> <code>h=4: 1&rarr;0, E</code> (<code>10110</code>); &nbsp;<code>h=3: 1&rarr;0, E</code> (<code>10100</code>); &nbsp;<code>h=2: 1&rarr;0, E</code> (<code>10000</code>); &nbsp;<code>h=1: 0&rarr;1, P</code> (<code>11000</code>) e pára em <code>A</code>.</p>
+        <p><strong>Resposta Final:</strong> <code>11000</code> (23 + 1 = 24) em <code>10</code> passos.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">PB2 (Prova B — Q02). Grafo V &rarr; C &rarr; A com Entrada 100111</div>
+        <p><strong>Enunciado:</strong> Com entrada <code>100111</code> iniciando no primeiro bit à esquerda em <code>V</code>, determine a fita final em <code>A</code> e explique a operação pelas transições de <code>V</code> e <code>C</code>.</p>
+        <p><strong>Passo 1 (Estado V):</strong> <code>0/0, D; 1/1, D</code> varre <code>100111</code> até <code>□</code>; <code>□/□, E</code> recua para o último bit (pos. 5) em <code>C</code>.</p>
+        <p><strong>Passo 2 (Estado C):</strong> <code>1/0, E</code> troca os três <code>1</code>s finais por <code>0</code> (pos. 5, 4, 3); na pos. 2 lê <code>0</code> e aplica <code>0/1, P</code> parando em <code>A</code>.</p>
+        <p><strong>Resposta Final:</strong> Fita final <strong><code>101000</code></strong> (39 + 1 = 40). A máquina realiza o <strong>sucessor binário (soma +1)</strong>.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">PB3 (Prova B — Q03). O que é um ALL e Limitação de Espaço na Fita</div>
+        <p><strong>Resposta:</strong> O <strong>Autômato Linearmente Limitado (ALL)</strong> é uma variação da Máquina de Turing (com não-determinismo) que reconhece Linguagens Sensíveis ao Contexto (Tipo 1). Sua fita regravável é <strong>limitada linearmente ao tamanho <code>n = |w|</code> da entrada</strong> (<code>m &le; c &middot; n</code>; padrão <code>m = n</code>), cercada pelas fronteiras fixas <code>[</code> e <code>]</code> (ou <code>©</code> e <code>†</code>), que não podem ser sobrescritas nem ultrapassadas.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">PB4 (Prova B — Q04). Para que servem as Marcações X, Y e Z em um ALL?</div>
+        <p><strong>Resposta:</strong> Servem para <strong>registrar na própria fita quais símbolos já foram processados e pareados</strong> (associação 1-para-1 entre blocos, ex.: <code>a&rarr;X</code>, <code>b&rarr;Y</code>, <code>c&rarr;Z</code> em <code>aⁿbⁿcⁿ</code>), evitando contar o mesmo símbolo duas vezes nas idas e vindas do cabeçote, preservando a ordem dos blocos e permitindo detectar sobras na checagem final.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-title">PB5 (Prova B — Q05). MT com Repetição Infinita Decide L?</div>
+        <p><strong>Resposta:</strong> <strong>Não.</strong> Para decidir <code>L</code>, uma MT precisa parar em tempo finito para <em>toda</em> entrada (<code>LOOP(M) = &empty;</code>, aceitando <code>w &isin; L</code> e rejeitando <code>w &notin; L</code>). Se entra em loop infinito para algumas palavras <code>w &notin; L</code>, ela apenas <strong>reconhece (aceita) <code>L</code></strong> (Linguagem Enumerável Recursivamente / semidecidível), mas <strong>não decide <code>L</code></strong>.</p>
+      </div>
+
+      <h2 id="bloco-similares">Parte S-A — 5 Questões Parecidas com a Prova A (Para Resolver no Caderno)</h2>
 
       <div class="box exemplo">
         <div class="box-title">S1 (Parecida com Q1). Sucessor Binário de 11111 (5 bits)</div>
@@ -151,6 +186,56 @@
           <summary>Conferir Resolução Passo a Passo</summary>
           <p><strong>MT Decidível (Linguagem Recursiva):</strong> Para <code>w &isin; L</code> pára aceitando; para <code>w &notin; L</code> pára rejeitando (<code>LOOP(M) = &empty;</code>).<br/>
           <strong>MT Semidecidível (Tipo 0 — Enum. Recursivamente):</strong> Para <code>w &isin; L</code> pára aceitando; porém para <code>w &notin; L</code> pode parar rejeitando <strong>ou entrar em loop infinito</strong> (<code>LOOP(M) &ne; &empty;</code>).</p>
+        </details>
+      </div>
+
+      <h2 id="bloco-similares-b">Parte S-B — 5 Questões Parecidas com a Prova B (Para Resolver no Caderno)</h2>
+
+      <div class="box exemplo">
+        <div class="box-title">SB1 (Parecida com PB1). Sucessor Binário de 110111 (Passo a Passo)</div>
+        <p><strong>Enunciado:</strong> Determine o sucessor binário de <code>110111</code> e descreva passo a passo as alterações na fita e os movimentos do cabeçote durante a soma de 1.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Passo 1 (V):</strong> Varre <code>0..5</code> para a direita até <code>□</code> (h=6) e recua (<code>E</code>) para <code>h=5</code> em <code>C</code>.<br/>
+          <strong>Passo 2 (C):</strong> <code>h=5: 1&rarr;0, E</code> (<code>110110</code>); <code>h=4: 1&rarr;0, E</code> (<code>110100</code>); <code>h=3: 1&rarr;0, E</code> (<code>110000</code>); <code>h=2: 0&rarr;1, P</code> (<code>111000</code>) &rarr; pára em <code>A</code>.<br/>
+          <strong>Resposta:</strong> <code>111000</code> (55 + 1 = 56) em <code>6 + 3 + 2 = 11</code> passos.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">SB2 (Parecida com PB2). Grafo V &rarr; C &rarr; A com Entrada 11111</div>
+        <p><strong>Enunciado:</strong> Usando o mesmo grafo da Questão 02 (<code>V: 0/0,D; 1/1,D</code> &rarr; <code>□/□,E</code> &rarr; <code>C: 1/0,E</code> &rarr; <code>0/1,P; □/1,P</code> &rarr; <code>A</code>) com a entrada <code>11111</code>, determine o conteúdo final da fita em <code>A</code> e explique a transição final usada.</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Execução:</strong> <code>V</code> varre <code>11111</code> até <code>h=5</code> (<code>□</code>) e recua para <code>h=4</code> em <code>C</code>. <code>C</code> transforma os 5 bits <code>1</code> em <code>0</code> (<code>h=4,3,2,1,0</code>) até chegar em <code>h=-1</code> lendo <code>□</code>. Aplica a transição <code>□/1, P</code> gravando <code>1</code> à esquerda e parando em <code>A</code>.<br/>
+          <strong>Resposta:</strong> Conteúdo final <code>100000</code> (31 + 1 = 32).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">SB3 (Parecida com PB3). ALL vs. MT Padrão: Por que a Limitação de Fita Muda a Classe?</div>
+        <p><strong>Enunciado:</strong> O que muda na capacidade de reconhecimento de linguagens quando limitamos a fita de uma Máquina de Turing a <code>m &le; c &middot; n</code> células com fronteiras <code>[</code> e <code>]</code> (ALL)?</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Resposta:</strong> A MT padrão (fita ilimitada) reconhece as <strong>Linguagens Enumeráveis Recursivamente (Tipo 0)</strong>. Ao limitar a fita linearmente ao tamanho da entrada entre <code>[</code> e <code>]</code> (ALL), reduzimos o poder computacional para exatamente as <strong>Linguagens Sensíveis ao Contexto (Tipo 1)</strong>, cujo espaço de configurações para cada entrada de tamanho <code>n</code> passa a ser finito (<code>N &le; |Q|&middot;(m+2)&middot;|&Gamma;|<sup>m</sup></code>).</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">SB4 (Parecida com PB4). Marcações X e Y em L = {w#w | w &isin; {0,1}⁺}</div>
+        <p><strong>Enunciado:</strong> Para que servem as marcações <code>X</code> e <code>Y</code> quando um ALL reconhece <code>L = {w#w | w &isin; {0,1}⁺}</code>?</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Resposta:</strong> <code>X</code> marca os bits já comparados no bloco à esquerda de <code>#</code> e <code>Y</code> marca os bits já casados no bloco à direita de <code>#</code>. Assim, em cada rodada, o cabeçote pula os <code>X</code>s para achar o próximo bit livre à esquerda, memoriza-o no controle, pula os <code>Y</code>s à direita para achar o bit correspondente e garante na checagem final que nenhum bit ficou sobrando em nenhum dos lados.</p>
+        </details>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">SB5 (Parecida com PB5). Entrada Rejeitada vs. Loop Infinito em MT</div>
+        <p><strong>Enunciado:</strong> Se uma MT rejeita explicitamente toda palavra <code>w &notin; L</code> parando no estado <code>R</code>, mas entra em loop infinito para uma única palavra <code>w<sub>0</sub> &isin; L</code>? Ou se ela pára para todas as entradas, o que podemos afirmar sobre <code>L</code>?</p>
+        <details>
+          <summary>Conferir Resolução Passo a Passo</summary>
+          <p><strong>Resposta:</strong> (1) Uma MT que entra em loop para <code>w<sub>0</sub> &isin; L</code> sequer aceita <code>L</code> corretamente (pois <code>w<sub>0</sub></code> não é aceita). (2) Se uma MT pára para <em>todas</em> as entradas (aceitando <code>w &isin; L</code> e rejeitando <code>w &notin; L</code>, logo <code>LOOP(M) = &empty;</code>), então ela <strong>decide <code>L</code></strong> e <code>L</code> é uma <strong>Linguagem Recursiva</strong>.</p>
         </details>
       </div>
 

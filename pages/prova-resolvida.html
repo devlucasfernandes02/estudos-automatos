@@ -32,25 +32,40 @@
         <li><a href="prova-resolvida.html">8. Prova Resolvida (Passo a Passo)</a></li>
       </ul>
 
-      <div class="sidebar-heading">Questões da Prova</div>
+      <div class="sidebar-heading">Prova A</div>
       <ul class="toc-list">
-        <li><a href="#q1">Questão 01 — Sucessor de 1111</a></li>
-        <li><a href="#q2">Questão 02 — Transições de C (10111)</a></li>
-        <li><a href="#q3">Questão 03 — ALL para aⁿbⁿcⁿ</a></li>
-        <li><a href="#q4">Questão 04 — ALL para w#w (w &ne; &varepsilon;)</a></li>
-        <li><a href="#q5">Questão 05 — MT Decidível</a></li>
+        <li><a href="#q1">A-Q01 — Sucessor de 1111</a></li>
+        <li><a href="#q2">A-Q02 — Transições de C (10111)</a></li>
+        <li><a href="#q3">A-Q03 — ALL para aⁿbⁿcⁿ</a></li>
+        <li><a href="#q4">A-Q04 — ALL para w#w (w &ne; &varepsilon;)</a></li>
+        <li><a href="#q5">A-Q05 — MT Decidível</a></li>
+      </ul>
+
+      <div class="sidebar-heading">Prova B</div>
+      <ul class="toc-list">
+        <li><a href="#pb-q1">B-Q01 — Sucessor de 10111</a></li>
+        <li><a href="#pb-q2">B-Q02 — Grafo V/C/A (100111)</a></li>
+        <li><a href="#pb-q3">B-Q03 — O que é ALL e Espaço</a></li>
+        <li><a href="#pb-q4">B-Q04 — Marcações X, Y, Z</a></li>
+        <li><a href="#pb-q5">B-Q05 — Loop Infinito Decide L?</a></li>
       </ul>
     </aside>
 
     <main class="content">
       <header class="doc-header">
-        <div class="doc-kicker">Módulo 8 &bull; Resolução Completa da Prova (10,0 Pontos)</div>
-        <h1>Prova Resolvida — Resposta e Passo a Passo Explicativo</h1>
+        <div class="doc-kicker">Módulo 8 &bull; Resolução Completa das Provas A e B (10,0 Pontos cada)</div>
+        <h1>Provas Resolvidas (A e B) — Passo a Passo Explicativo</h1>
         <p class="doc-lead">
-          Resolução detalhada de cada uma das 5 questões da prova, com explicação didática,
-          traço de execução célula a célula na fita e resposta-modelo pronta para estudar.
+          Resolução detalhada de todas as questões da <strong>Prova A</strong> e da <strong>Prova B</strong>,
+          com explicação didática, diagrama SVG, traço célula a célula na fita e resposta-modelo pronta para estudar.
         </p>
+        <div class="no-print" style="display:flex; gap:0.65rem; margin-top:0.85rem; flex-wrap:wrap;">
+          <a class="btn" href="#prova-a" style="text-decoration:none;">Ir para Prova A</a>
+          <a class="btn btn-secondary" href="#prova-b" style="text-decoration:none;">Ir para Prova B</a>
+        </div>
       </header>
+
+      <h2 id="prova-a" style="border-bottom:2px solid var(--navy);">Prova A — Questões 01 a 05</h2>
 
       <!-- QUESTÃO 01 -->
       <h2 id="q1">Questão 01 (2,0 Pontos) — Sucessor Binário de <code>1111</code></h2>
@@ -225,6 +240,176 @@
           <li><strong>Quando a entrada pertence à linguagem (<code>w &isin; L</code>):</strong> a máquina executa um número finito de transições e pára obrigatoriamente no estado de <strong>aceitação</strong> (<code>F</code> / <code>A</code>), aceitando <code>w</code>.</li>
           <li><strong>Quando a entrada NÃO pertence à linguagem (<code>w &notin; L</code>):</strong> a máquina também executa um número finito de transições e pára obrigatoriamente <strong>rejeitando</strong> <code>w</code> (seja atingindo o estado de rejeição <code>R</code>, encontrando uma transição indefinida ou tentando mover à esquerda do marcador inicial), <strong>sem jamais entrar em loop infinito</strong>.</li>
         </ul>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- PROVA B                                                            -->
+      <!-- ================================================================== -->
+      <h2 id="prova-b" style="border-bottom:2px solid var(--burgundy); color:var(--burgundy); margin-top:3rem;">Prova B — Questões 01 a 05</h2>
+
+      <!-- PROVA B - Q1 -->
+      <h2 id="pb-q1">Prova B &bull; Questão 01 (2,0 Pontos) — Sucessor Binário de <code>10111</code></h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova B</div>
+        <p style="margin-bottom:0">
+          <em>Determine o sucessor binário de <code>10111</code> e descreva, passo a passo, as alterações realizadas na fita e os movimentos do cabeçote durante a soma de 1.</em>
+        </p>
+      </div>
+
+      <h3>Passo a Passo Completo (Varredura em <code>V</code> + Soma em <code>C</code>)</h3>
+      <p>A entrada <code>10111</code> ocupa as células <code>0, 1, 2, 3, 4</code> (com <code>□</code> na posição <code>-1</code> e na posição <code>5</code>). O cabeçote inicia na posição <code>0</code> no estado <code>V</code>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Passo</th><th>Estado</th><th>Posição (h)</th><th>Lê &rarr; Escreve / Move</th><th>Fita após o passo</th></tr></thead>
+          <tbody>
+            <tr><td>t = 0 &rarr; 5</td><td><code>V</code></td><td>0 &rarr; 5</td><td>Lê <code>1,0,1,1,1</code> mantendo iguais e movendo <code>D</code></td><td><code>10111□</code> (cabeçote chega ao <code>□</code> na pos. 5)</td></tr>
+            <tr><td>t = 5 &rarr; 6</td><td><code>V &rarr; C</code></td><td>5 &rarr; 4</td><td>Lê <code>□</code>, mantém <code>□</code>, move <code>E</code></td><td><code>10111</code> (cabeçote no último bit, pos. 4)</td></tr>
+            <tr><td>t = 6 &rarr; 7</td><td><code>C</code></td><td>4 &rarr; 3</td><td>Lê <code>1</code>, escreve <code>0</code>, move <code>E</code> (carry=1)</td><td><code>1011<strong>0</strong></code></td></tr>
+            <tr><td>t = 7 &rarr; 8</td><td><code>C</code></td><td>3 &rarr; 2</td><td>Lê <code>1</code>, escreve <code>0</code>, move <code>E</code> (carry=1)</td><td><code>101<strong>0</strong>0</code></td></tr>
+            <tr><td>t = 8 &rarr; 9</td><td><code>C</code></td><td>2 &rarr; 1</td><td>Lê <code>1</code>, escreve <code>0</code>, move <code>E</code> (carry=1)</td><td><code>10<strong>0</strong>00</code></td></tr>
+            <tr><td>t = 9 &rarr; 10</td><td><code>C &rarr; A</code></td><td>1 &rarr; 1</td><td>Lê <code>0</code>, escreve <code>1</code>, permanece <code>P</code></td><td><code>1<strong>1</strong>000</code> (pára em <code>A</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box exemplo">
+        <div class="box-title">Resposta Final</div>
+        <p style="margin-bottom:0">
+          O sucessor binário de <code>10111₂</code> (23 em decimal) é <strong><code>11000₂</code></strong> (24 em decimal).
+          Custo total: <code>n + k + 2 = 5 + 3 + 2 = 10</code> transições (<code>n = 5</code> bits, <code>k = 3</code> uns consecutivos ao final).
+        </p>
+      </div>
+
+      <!-- PROVA B - Q2 -->
+      <h2 id="pb-q2">Prova B &bull; Questão 02 (2,0 Pontos) — Grafo <code>V &rarr; C &rarr; A</code> com Entrada <code>100111</code></h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova B</div>
+        <p style="margin-bottom:0">
+          <em>Considere a máquina de Turing representada no grafo, com a entrada <code>100111</code> e o cabeçote inicialmente sobre o primeiro bit à esquerda, no estado <strong>V</strong>. Determine o conteúdo final da fita ao alcançar o estado <strong>A</strong> e explique qual operação a máquina realiza, justificando sua resposta pelas transições dos estados <strong>V</strong> e <strong>C</strong>.</em>
+        </p>
+      </div>
+
+      <div class="figure">
+        <svg viewBox="0 0 600 135" width="560" height="125" role="img" aria-label="Grafo da MT da Prova B Questão 02">
+          <defs>
+            <marker id="arr-pb2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#1b365d"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="80" x2="62" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-pb2)"/>
+          <circle cx="90" cy="80" r="22" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+          <text x="90" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15">V</text>
+          <path d="M 78,60 C 68,24 112,24 102,60" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-pb2)"/>
+          <text x="90" y="21" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0/0, D; 1/1, D</text>
+
+          <line x1="112" y1="80" x2="253" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-pb2)"/>
+          <text x="182" y="70" text-anchor="middle" font-family="Consolas,monospace" font-size="12">□/□, E</text>
+
+          <circle cx="280" cy="80" r="22" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+          <text x="280" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15">C</text>
+          <path d="M 268,60 C 258,24 302,24 292,60" fill="none" stroke="#1b365d" stroke-width="1.6" marker-end="url(#arr-pb2)"/>
+          <text x="280" y="21" text-anchor="middle" font-family="Consolas,monospace" font-size="12">1/0, E</text>
+
+          <line x1="302" y1="80" x2="470" y2="80" stroke="#1b365d" stroke-width="1.8" marker-end="url(#arr-pb2)"/>
+          <text x="386" y="70" text-anchor="middle" font-family="Consolas,monospace" font-size="12">0/1, P; □/1, P</text>
+
+          <circle cx="498" cy="80" r="22" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+          <circle cx="498" cy="80" r="17" fill="none" stroke="#b45309" stroke-width="1.4"/>
+          <text x="498" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15">A</text>
+        </svg>
+        <div class="figcaption">Grafo da Questão 02 da Prova B.</div>
+      </div>
+
+      <h3>Passo a Passo da Execução em <code>100111</code></h3>
+      <ol>
+        <li><strong>Estado <code>V</code> (Varredura):</strong> Pelas transições <code>0/0, D</code> e <code>1/1, D</code>, o cabeçote percorre toda a entrada <code>100111</code> (posições <code>0..5</code>) sem alterar nenhum bit até ler <code>□</code> na posição <code>6</code>. Ao ler <code>□</code>, aplica <code>□/□, E</code>, recuando para a posição <code>5</code> (bit menos significativo) e mudando para <code>C</code>.</li>
+        <li><strong>Estado <code>C</code> (Carry / Soma de 1):</strong>
+          <ul>
+            <li>Posição <code>5</code> (lê <code>1</code>): aplica <code>1/0, E</code> &rarr; fita <code>100110</code>, move à esquerda (pos. <code>4</code>).</li>
+            <li>Posição <code>4</code> (lê <code>1</code>): aplica <code>1/0, E</code> &rarr; fita <code>100100</code>, move à esquerda (pos. <code>3</code>).</li>
+            <li>Posição <code>3</code> (lê <code>1</code>): aplica <code>1/0, E</code> &rarr; fita <code>100000</code>, move à esquerda (pos. <code>2</code>).</li>
+            <li>Posição <code>2</code> (lê <code>0</code>): aplica <code>0/1, P</code> &rarr; fita <strong><code>101000</code></strong>, permanece na posição <code>2</code> e pára em <code>A</code>.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="box exemplo">
+        <div class="box-title">Resposta Final</div>
+        <p><strong>Conteúdo final da fita:</strong> <code>101000</code> (39 + 1 = 40).</p>
+        <p style="margin-bottom:0">
+          <strong>Operação realizada e justificativa:</strong> A máquina calcula o <strong>sucessor binário</strong> (soma <code>+1</code> a um número binário).
+          O estado <code>V</code> apenas localiza o final da palavra e posiciona o cabeçote no bit menos significativo; o estado <code>C</code>
+          implementa a soma binária com transporte (<em>carry</em>): transforma cada <code>1</code> em <code>0</code> avançando à esquerda (<code>1/0, E</code>)
+          até encontrar o primeiro <code>0</code> (ou <code>□</code> no caso de todos os bits serem <code>1</code>), convertendo-o em <code>1</code> e encerrando em <code>A</code> (<code>0/1, P; □/1, P</code>).
+        </p>
+      </div>
+
+      <!-- PROVA B - Q3 -->
+      <h2 id="pb-q3">Prova B &bull; Questão 03 (2,0 Pontos) — O que é um ALL e sua Limitação de Espaço</h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova B</div>
+        <p style="margin-bottom:0">
+          <em>O que é um autômato linearmente limitado (ALL)? Explique qual é a limitação de espaço imposta à sua fita.</em>
+        </p>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Resposta-Modelo Completa</div>
+        <p>
+          Um <strong>Autômato Linearmente Limitado (ALL)</strong> é uma variação da Máquina de Turing (com possibilidade de não-determinismo)
+          que reconhece exatamente a classe das <strong>Linguagens Sensíveis ao Contexto (Tipo 1)</strong> da Hierarquia de Chomsky.
+        </p>
+        <p style="margin-bottom:0">
+          <strong>Limitação de espaço imposta à fita:</strong> Diferente da Máquina de Turing padrão (que possui fita infinita), no ALL o
+          tamanho da fita regravável é <strong>limitado linearmente em função do comprimento <code>n = |w|</code> da palavra de entrada</strong>,
+          obedecendo à relação <code>m &le; c &middot; n</code> (para alguma constante <code>c</code>; na forma padrão, <code>m = n</code> células úteis).
+          A entrada fica cercada por dois marcadores de fronteira fixos e protegidos — <code>[</code> à esquerda e <code>]</code> à direita
+          (ou <code>©</code> e <code>†</code> no livro) — que <strong>não podem ser sobrescritos nem ultrapassados</strong> pelo cabeçote,
+          tornando inacessível qualquer região fora da fita limitada.
+        </p>
+      </div>
+
+      <!-- PROVA B - Q4 -->
+      <h2 id="pb-q4">Prova B &bull; Questão 04 (2,0 Pontos) — Para que servem as marcações <code>X, Y, Z</code> em um ALL?</h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova B</div>
+        <p style="margin-bottom:0">
+          <em>Para que servem as marcações (<code>X</code>, <code>Y</code> e <code>Z</code>) feitas por um ALL na fita?</em>
+        </p>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Resposta-Modelo Completa</div>
+        <p>
+          Como o ALL não possui memória auxiliar separada (como uma pilha) e não pode expandir sua fita além dos marcadores <code>[</code> e <code>]</code>,
+          as marcações com símbolos auxiliares (<code>X, Y, Z &isin; &Gamma; \ &Sigma;</code>) servem para <strong>registrar na própria fita quais símbolos de entrada já foram processados e pareados</strong>:
+        </p>
+        <ul style="margin-bottom:0">
+          <li><strong>Associação 1-para-1 entre blocos:</strong> permitem relacionar exatamente um símbolo de cada grupo em cada rodada (ex.: em <code>aⁿbⁿcⁿ</code>, cada <code>a</code> é marcado com <code>X</code>, o <code>b</code> correspondente com <code>Y</code> e o <code>c</code> correspondente com <code>Z</code>).</li>
+          <li><strong>Distinguir símbolos já visitados dos livres:</strong> evitam contar o mesmo símbolo duas vezes durante as idas e vindas do cabeçote, preservando a separação e a posição dos blocos na fita.</li>
+          <li><strong>Detectar término e sobras:</strong> quando não há mais símbolos originais livres no primeiro bloco (ex.: encontra <code>Y</code> em vez de <code>a</code>), o ALL sabe que deve iniciar a checagem final para confirmar que todos os demais símbolos também foram marcados (sem excessos).</li>
+        </ul>
+      </div>
+
+      <!-- PROVA B - Q5 -->
+      <h2 id="pb-q5">Prova B &bull; Questão 05 (2,0 Pontos) — MT que entra em Repetição Infinita Decide <code>L</code>?</h2>
+      <div class="box">
+        <div class="box-title">Enunciado da Prova B</div>
+        <p style="margin-bottom:0">
+          <em>Uma máquina de Turing aceita todas as palavras de uma linguagem <code>L</code>, mas entra em repetição infinita para algumas palavras que não pertencem a <code>L</code>. <strong>Essa máquina decide <code>L</code>?</strong> Justifique sua resposta.</em>
+        </p>
+      </div>
+
+      <div class="box exemplo">
+        <div class="box-title">Resposta-Modelo Completa</div>
+        <p><strong>Não, essa máquina NÃO decide <code>L</code>.</strong></p>
+        <p style="margin-bottom:0">
+          <strong>Justificativa:</strong> Pela definição formal (Livro Seção 4.4.2), uma Máquina de Turing <code>M</code> só <strong>decide</strong> uma linguagem <code>L</code>
+          quando ela <strong>sempre pára para toda e qualquer entrada</strong> <code>w &isin; &Sigma;*</code>, isto é, <code>ACEITA(M) = L</code>,
+          <code>REJEITA(M) = &Sigma;* - L</code> e <strong><code>LOOP(M) = &empty;</code></strong>.
+          Como a máquina descrita entra em repetição infinita para algumas palavras <code>w &notin; L</code> (<code>LOOP(M) &ne; &empty;</code>),
+          ela não consegue garantir a rejeição em tempo finito para todas as entradas fora da linguagem. Portanto, ela apenas
+          <strong>reconhece (aceita) <code>L</code></strong> — mostrando que <code>L</code> é <em>Enumerável Recursivamente</em> (semidecidível) por essa máquina, mas <strong>não decidida</strong> por ela.
+        </p>
       </div>
     </main>
   </div>
